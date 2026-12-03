@@ -1,0 +1,327 @@
+/*
+ * Group      : Group (TBC)
+ * Members    : HOCHUN HIN, KHANMUHAMMAD MUSTAFA, NGKING YAN, YUWING HIM
+ * Student IDs: TBC (to be filled in before submission)
+ * Date       : 3 December 2026
+ * Assignment : Final Project Part I & II - HKCT Single Sign-On Portal
+ * File       : css/style.css
+ * Purpose    : Shared design tokens, reset, typography, buttons, form fields
+ *              and small reusable components used by every page.
+ * Framework  : Hand-written CSS framework (see README) - no third-party CSS.
+ */
+
+/* ---------- Design tokens: one palette keeps the whole site consistent ---------- */
+:root {
+  --font-sans: "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", "Noto Serif TC", serif;
+
+  --ms-blue: #0078d4;          /* Microsoft 365 top bar */
+  --ms-blue-dark: #0067b8;     /* primary buttons / links */
+  --ms-blue-darker: #005a9e;
+  --ms-bg: #f3f2f1;
+
+  --bb-ink: #262626;           /* Blackboard primary text */
+  --bb-body: #f8f8f8;          /* Blackboard page background */
+  --bb-sidebar: #262626;       /* Blackboard navigation rail */
+  --bb-border: #dedede;
+  --bb-muted: #666666;
+  --bb-link: #0066b2;
+  --bb-red: #b40000;
+  --bb-violet: #6b4eff;
+
+  --ink: #242424;
+  --muted: #616161;
+  --line: #e1dfdd;
+  --white: #ffffff;
+
+  --shadow-1: 0 1.6px 3.6px rgba(0, 0, 0, .10), 0 0.3px 0.9px rgba(0, 0, 0, .07);
+  --shadow-2: 0 6.4px 14.4px rgba(0, 0, 0, .13), 0 1.2px 3.6px rgba(0, 0, 0, .11);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--ms-blue-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/* ---------- Accessibility helpers ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ms-blue-dark);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 20px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--ms-blue-dark);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--ms-blue-darker);
+}
+
+.btn-dark {
+  background: #171717;
+  color: #fff;
+}
+
+.btn-dark:hover {
+  background: #3b3b3b;
+}
+
+.btn-grey {
+  background: #e8e8e8;
+  color: #262626;
+}
+
+.btn-grey:hover {
+  background: #d9d9d9;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* ---------- Form fields (used by the auth pages and the contact form) ---------- */
+.form-field {
+  margin-bottom: 20px;
+}
+
+.form-field > label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #323130;
+}
+
+.input,
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #8a8886;
+  border-radius: 2px;
+  font-size: 15px;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--ms-blue-dark);
+  outline: 1px solid var(--ms-blue-dark);
+  outline-offset: 0;
+}
+
+/* Microsoft-style single underline field used on the sign-in panel. */
+.field-underline {
+  position: relative;
+  padding-top: 2px;
+}
+
+.field-underline > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #605e5c;
+  margin-bottom: 2px;
+}
+
+.field-underline input {
+  width: 100%;
+  height: 34px;
+  padding: 0 0 6px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #605e5c;
+  border-radius: 0;
+  font-size: 15px;
+}
+
+.field-underline input:focus {
+  outline: 0;
+  border-bottom: 1px solid var(--ms-blue-dark);
+  box-shadow: 0 1px 0 0 var(--ms-blue-dark);
+}
+
+.field-error {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #a4262c;
+}
+
+.field-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Alerts / badges / avatars ---------- */
+.alert {
+  display: block;
+  padding: 11px 14px;
+  margin-bottom: 18px;
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.alert-error {
+  background: #fde7e9;
+  border-left: 4px solid #a4262c;
+  color: #5c0b10;
+}
+
+.alert-success {
+  background: #dff6dd;
+  border-left: 4px solid #107c10;
+  color: #0b3d0b;
+}
+
+.alert-warning {
+  background: #fff4ce;
+  border-left: 4px solid #8a6d00;
+  color: #4a3b00;
+}
+
+.alert-info {
+  background: #eff6fc;
+  border-left: 4px solid var(--ms-blue-dark);
+  color: #0b3a5b;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #efefef;
+  color: #424242;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.avatar-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  background: #4a4a4a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Small screen base adjustments ---------- */
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+}
