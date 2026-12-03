@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Group      : Group (TBC)
+  Members    : HOCHUN HIN, KHANMUHAMMAD MUSTAFA, NGKING YAN, YUWING HIM
+  Student IDs: TBC
+  Date       : 3 December 2026
+  Assignment : Final Project Part II - HKCT Single Sign-On Portal
+  File       : data/faq.xml
+  Purpose    : FAQ table. faq.php and the FAQ section of the SSO portal read
+               these questions/answers from XML instead of hard-coding them.
+-->
+<faqs>
+  <faq id="1" category="登入">
+    <question>忘記密碼怎麼辦？</question>
+    <answer>在登入頁按「無法存取您的帳戶嗎？」，輸入學校 Gmail 地址，系統會寄出六位數驗證碼。輸入驗證碼後即可設定新密碼。</answer>
+  </faq>
+  <faq id="2" category="登入">
+    <question>為什麼登入時顯示「帳號或密碼錯誤」？</question>
+    <answer>請確認電郵地址是否已註冊，並檢查密碼大小寫。密碼須包含大寫字母、小寫字母及數字，最少八個字元。</answer>
+  </faq>
+  <faq id="3" category="帳戶">
+    <question>如何建立新帳戶？</question>
+    <answer>在登入頁按「建立帳戶」，填寫姓名、學號、學校 Gmail 及密碼。同一個電郵只可註冊一次，註冊資料會儲存在系統的 XML 資料檔內。</answer>
+  </faq>
+  <faq id="4" category="Blackboard">
+    <question>在哪裡查看功課截止日期？</question>
+    <answer>登入 SSO 後開啟 Blackboard，左側選擇「活動」即可看到活動排程及逾期項目；「課程」頁右側的「待辦事宜」亦會列出即將到期的功課。</answer>
+  </faq>
+  <faq id="5" category="Blackboard">
+    <question>Blackboard 的課程內容和功課頁面有甚麼分別？</question>
+    <answer>「課程內容」列出教材、資料夾及功課連結；點擊功課名稱會開啟詳情頁，顯示截止日期、小組成員、分數及剩餘嘗試次數。</answer>
+  </faq>
+  <faq id="6" category="技術支援">
+    <question>SSO 頁面無法載入或顯示空白，可以怎樣做？</question>
+    <answer>請先重新整理頁面，並確認已使用支援的瀏覽器（Edge、Chrome 或 Safari 最新版本）。如問題持續，請透過「聯絡我們」表格通知資訊科技服務中心。</answer>
+  </faq>
+</faqs>

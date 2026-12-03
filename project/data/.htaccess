@@ -1,0 +1,9 @@
+# Protect the XML "database" from direct download. Only PHP includes these
+# files; Apache must deny direct HTTP access to this folder.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

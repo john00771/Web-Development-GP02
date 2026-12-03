@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Group      : Group (TBC)
+  Members    : HOCHUN HIN, KHANMUHAMMAD MUSTAFA, NGKING YAN, YUWING HIM
+  Student IDs: TBC
+  Date       : 3 December 2026
+  Assignment : Final Project Part II - HKCT Single Sign-On Portal
+  File       : data/users.xml
+  Purpose    : Registered user table ("database"). <password> always stores a
+               bcrypt hash, never plain text. Passwords of the demo accounts:
+               YUWING HIM = Hkct@2026, the other three = Student123.
+-->
+<users>
+  <user id="1">
+    <name>YUWING HIM</name>
+    <email>yuwinghim@student.hkct.edu.hk</email>
+    <student_id>s2026001</student_id>
+    <password>$2y$12$4NVuSNXxTDPfXTwjOPbJWeUEPlOPVTmyCz410HiJQghVmJejUTAyy</password>
+    <created_at>2026-09-01 09:00</created_at>
+  </user>
+  <user id="2">
+    <name>HOCHUN HIN</name>
+    <email>hochunhin@student.hkct.edu.hk</email>
+    <student_id>s2026002</student_id>
+    <password>$2y$12$7UwaVjylpOYoKph0jumFsO5iYBDdEvPdjV8QqDxbXjkO3q8/2wd6e</password>
+    <created_at>2026-09-01 09:05</created_at>
+  </user>
+  <user id="3">
+    <name>KHANMUHAMMAD MUSTAFA</name>
+    <email>khanmuhammad@student.hkct.edu.hk</email>
+    <student_id>s2026003</student_id>
+    <password>$2y$12$7UwaVjylpOYoKph0jumFsO5iYBDdEvPdjV8QqDxbXjkO3q8/2wd6e</password>
+    <created_at>2026-09-01 09:10</created_at>
+  </user>
+  <user id="4">
+    <name>NGKING YAN</name>
+    <email>ngkingyan@student.hkct.edu.hk</email>
+    <student_id>s2026004</student_id>
+    <password>$2y$12$7UwaVjylpOYoKph0jumFsO5iYBDdEvPdjV8QqDxbXjkO3q8/2wd6e</password>
+    <created_at>2026-09-01 09:15</created_at>
+  </user>
+</users>

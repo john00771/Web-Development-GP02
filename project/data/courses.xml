@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Group      : Group (TBC)
+  Members    : HOCHUN HIN, KHANMUHAMMAD MUSTAFA, NGKING YAN, YUWING HIM
+  Student IDs: TBC
+  Date       : 3 December 2026
+  Assignment : Final Project Part II - HKCT Single Sign-On Portal
+  File       : data/courses.xml
+  Purpose    : Course table for the Blackboard "課程" page. Each <course>
+               row carries the term, banner image, code, title and the
+               instructors displayed on the course-content page.
+-->
+<courses>
+  <course id="1">
+    <code>[03CIT4053]</code>
+    <title>Technology for Web Development (HDPCYBEF)</title>
+    <term>Y2026-2027 Term 1</term>
+    <banner>img/course-1.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+    <instructors>
+      <instructor>HELIMAN S...</instructor>
+      <instructor>HUANGSHI...</instructor>
+    </instructors>
+  </course>
+  <course id="2">
+    <code>[03CIT4060]</code>
+    <title>Information Security Management Systems</title>
+    <term>Y2026-2027 Term 1</term>
+    <banner>img/course-2.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="3">
+    <code>[03CIT4062]</code>
+    <title>Penetration Testing</title>
+    <term>Y2026-2027 Term 1</term>
+    <banner>img/course-3.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="4">
+    <code>[03CIT4067]</code>
+    <title>Cybersecurity Project</title>
+    <term>Y2026-2027 Term 1</term>
+    <banner>img/course-4.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="5">
+    <code>[03CIT5002]</code>
+    <title>Wireless and Mobile Security</title>
+    <term>Y2026-2027 Term 1</term>
+    <banner>img/course-5.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="6">
+    <code>[03CIT5003]</code>
+    <title>Linux System Security</title>
+    <term>Y2026-2027 Term 1</term>
+    <banner>img/course-6.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="7">
+    <code>[03CIT4064]</code>
+    <title>Digital Forensics</title>
+    <term>Y2026-2027 Term 1</term>
+    <banner>img/course-3.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="8">
+    <code>[03CIT4058]</code>
+    <title>Network Security</title>
+    <term>Y2026-2027 Term 1</term>
+    <banner>img/course-4.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="9">
+    <code>[03CIT4061]</code>
+    <title>Security Operations Centre</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-1.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="10">
+    <code>[03CIT4063]</code>
+    <title>Ethical Hacking</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-2.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="11">
+    <code>[03CIT4066]</code>
+    <title>Cloud Security</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-3.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="12">
+    <code>[03CIT4068]</code>
+    <title>Incident Response</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-4.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="13">
+    <code>[03CIT4048]</code>
+    <title>Web Programming</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-5.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="14">
+    <code>[03CIT4056]</code>
+    <title>Database Systems</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-6.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="15">
+    <code>[03CIT4059]</code>
+    <title>System Administration</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-3.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="16">
+    <code>[03CIT5001]</code>
+    <title>Cyber Law and Ethics</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-4.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="17">
+    <code>[03CIT4051]</code>
+    <title>Mobile Application Development</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-1.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="18">
+    <code>[03CIT4054]</code>
+    <title>Data Communications</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-2.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="19">
+    <code>[03CIT4057]</code>
+    <title>Project Management</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-3.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+  <course id="20">
+    <code>[03CIT5004]</code>
+    <title>Digital Evidence</title>
+    <term>Y2025-2026 Term 2</term>
+    <banner>img/course-4.jpg</banner>
+    <teachers>多位講師</teachers>
+    <open>1</open>
+  </course>
+</courses>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Group      : Group (TBC)
+  Members    : HOCHUN HIN, KHANMUHAMMAD MUSTAFA, NGKING YAN, YUWING HIM
+  Student IDs: TBC
+  Date       : 3 December 2026
+  Assignment : Final Project Part II - HKCT Single Sign-On Portal
+  File       : data/apps.xml
+  Purpose    : "My Apps" table of the SSO portal. Each <app> is one tile;
+               the portal reads this file instead of hard-coding the grid.
+               Fields: id, name, category, icon, url, description, featured.
+-->
+<apps>
+  <app id="1" featured="1">
+    <name>Blackboard</name>
+    <category>學習平台</category>
+    <icon>img/sso_Blackboard.png</icon>
+    <url>activities.php</url>
+    <description>Blackboard Learn 網上學習平台，查看課程、活動及功課。</description>
+  </app>
+  <app id="2" featured="0">
+    <name>Wise News</name>
+    <category>圖書館</category>
+    <icon>img/sso_WiseNews.png</icon>
+    <url>#</url>
+    <description>Wise News 電子新聞資料庫。</description>
+  </app>
+  <app id="3" featured="0">
+    <name>ProQuest</name>
+    <category>圖書館</category>
+    <icon>img/sso_ProQuest.png</icon>
+    <url>#</url>
+    <description>ProQuest 學術期刊及電子書資料庫。</description>
+  </app>
+  <app id="4" featured="0">
+    <name>Airiti Library</name>
+    <category>圖書館</category>
+    <icon>img/sso_AiritiLibrary.png</icon>
+    <url>#</url>
+    <description>華藝線上圖書館，收錄中文學術文獻。</description>
+  </app>
+  <app id="5" featured="0">
+    <name>Cengage e-Text Books</name>
+    <category>圖書館</category>
+    <icon>img/sso_cengage.png</icon>
+    <url>#</url>
+    <description>Cengage 電子教科書平台。</description>
+  </app>
+  <app id="6" featured="0">
+    <name>HK Journal of Social Work</name>
+    <category>學術資源</category>
+    <icon>img/sso_hkjsw.jpg</icon>
+    <url>#</url>
+    <description>香港社會工作學報。</description>
+  </app>
+  <app id="7" featured="0">
+    <name>Research on Social Work Practice</name>
+    <category>學術資源</category>
+    <icon>img/sso_rswp.png</icon>
+    <url>#</url>
+    <description>社會工作實踐研究期刊。</description>
+  </app>
+  <app id="8" featured="0">
+    <name>Attendance</name>
+    <category>行政服務</category>
+    <icon>img/sso_Attendance.png</icon>
+    <url>#</url>
+    <description>查閱課堂出席紀錄。</description>
+  </app>
+  <app id="9" featured="0">
+    <name>Student Particular</name>
+    <category>行政服務</category>
+    <icon>img/sso_UpdateStudentParticular.png</icon>
+    <url>#</url>
+    <description>更新個人聯絡資料。</description>
+  </app>
+  <app id="10" featured="0">
+    <name>e-Student Feedback Questionnaire</name>
+    <category>行政服務</category>
+    <icon>img/sso_ESFQ.png</icon>
+    <url>#</url>
+    <description>填寫科目教學意見問卷。</description>
+  </app>
+  <app id="11" featured="0">
+    <name>CT Activity Records</name>
+    <category>活動與支援</category>
+    <icon>img/sso_CTActivityRecord.png</icon>
+    <url>#</url>
+    <description>查閱課外活動參與紀錄。</description>
+  </app>
+  <app id="12" featured="1">
+    <name>Google Gemini</name>
+    <category>AI 工具</category>
+    <icon>img/sso_Gemini.svg</icon>
+    <url>#</url>
+    <description>Google Gemini 生成式 AI 助手。</description>
+  </app>
+  <app id="13" featured="0">
+    <name>Online Tuition Fee</name>
+    <category>行政服務</category>
+    <icon>img/sso_OTFA.png</icon>
+    <url>#</url>
+    <description>網上繳交學費。</description>
+  </app>
+  <app id="14" featured="0">
+    <name>Airiti Books</name>
+    <category>圖書館</category>
+    <icon>img/sso_AiritiBooks.png</icon>
+    <url>#</url>
+    <description>華藝電子書平台。</description>
+  </app>
+  <app id="15" featured="0">
+    <name>EBSCO HOST</name>
+    <category>圖書館</category>
+    <icon>img/sso_EBSCOHOST.png</icon>
+    <url>#</url>
+    <description>EBSCO 綜合學術資料庫。</description>
+  </app>
+  <app id="16" featured="0">
+    <name>Gale eBooks</name>
+    <category>圖書館</category>
+    <icon>img/sso_gvrl--1-.png</icon>
+    <url>#</url>
+    <description>Gale 電子書資料庫。</description>
+  </app>
+  <app id="17" featured="0">
+    <name>China Journal of Social Work</name>
+    <category>學術資源</category>
+    <icon>img/sso_chinajsw.jpg</icon>
+    <url>#</url>
+    <description>中國社會工作期刊。</description>
+  </app>
+  <app id="18" featured="0">
+    <name>Journal of Social Work</name>
+    <category>學術資源</category>
+    <icon>img/sso_JournalofSocialWork.png</icon>
+    <url>#</url>
+    <description>社會工作期刊。</description>
+  </app>
+  <app id="19" featured="0">
+    <name>HKCT Academic Pavilion</name>
+    <category>學術資源</category>
+    <icon>img/sso_HKCTAcademicPavilion.png</icon>
+    <url>#</url>
+    <description>港專學術廊。</description>
+  </app>
+  <app id="20" featured="0">
+    <name>Result Checking</name>
+    <category>行政服務</category>
+    <icon>img/sso_OARA.png</icon>
+    <url>#</url>
+    <description>查閱考試及科目成績。</description>
+  </app>
+  <app id="21" featured="0">
+    <name>Activity Records</name>
+    <category>活動與支援</category>
+    <icon>img/sso_extracurricular.png</icon>
+    <url>#</url>
+    <description>課外活動紀錄。</description>
+  </app>
+  <app id="22" featured="0">
+    <name>Turnitin</name>
+    <category>學習平台</category>
+    <icon>img/sso_Turnitin.png</icon>
+    <url>#</url>
+    <description>Turnitin 論文相似度檢測。</description>
+  </app>
+  <app id="23" featured="0">
+    <name>CT Talky</name>
+    <category>AI 工具</category>
+    <icon>img/sso_ChatGPT.png</icon>
+    <url>#</url>
+    <description>CT Talky 校內 AI 對話助手。</description>
+  </app>
+</apps>

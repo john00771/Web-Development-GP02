@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Group      : Group (TBC)
+  Members    : HOCHUN HIN, KHANMUHAMMAD MUSTAFA, NGKING YAN, YUWING HIM
+  Student IDs: TBC
+  Date       : 3 December 2026
+  Assignment : Final Project Part II - HKCT Single Sign-On Portal
+  File       : data/content.xml
+  Purpose    : Course-content table used by content.php. Each row belongs to
+               one course (course="1" = Technology for Web Development) and
+               may point to an assignment detail page through assignment_id.
+-->
+<contents>
+  <item course="1" id="1" type="folder" title="Slides">
+    <subtitle>Module Slide</subtitle>
+    <child>Week 1 - Introduction to Web Development</child>
+    <child>Week 2 - HTML5 Structure</child>
+    <child>Week 3 - CSS Layout and Responsive Design</child>
+    <child>Week 4 - JavaScript and DOM</child>
+  </item>
+  <item course="1" id="2" type="file" title="Amazon Build">
+    <due>26/10/8 23:59 (UTC+8)</due>
+    <description>重建 Amazon 首頁版面，練習 grid 及卡片元件。</description>
+  </item>
+  <item course="1" id="3" type="file" title="Bootstrap Adidas Page">
+    <due>26/9/29 23:59 (UTC+8)</due>
+    <description>使用響應式框架重現 Adidas 產品頁。</description>
+  </item>
+  <item course="1" id="4" type="assignment" title="Final Project Front-end Design" assignment_id="100">
+    <due>26/12/5 23:59 (UTC+8)</due>
+    <group>New Group 2</group>
+    <description>小組專題：前端設計。</description>
+  </item>
+  <item course="1" id="5" type="assignment" title="Final Project Functionalities" assignment_id="101">
+    <due>26/12/5 23:59 (UTC+8)</due>
+    <group>New Group 2</group>
+    <description>小組專題：PHP + XML 動態功能。</description>
+  </item>
+</contents>

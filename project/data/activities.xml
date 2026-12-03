@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Group      : Group (TBC)
+  Members    : HOCHUN HIN, KHANMUHAMMAD MUSTAFA, NGKING YAN, YUWING HIM
+  Student IDs: TBC
+  Date       : 3 December 2026
+  Assignment : Final Project Part II - HKCT Single Sign-On Portal
+  File       : data/activities.xml
+  Purpose    : The "items" table behind the Blackboard schedule list and the
+               item-detail (assignment) page. One <item> = one activity /
+               assessment. schedule="1" items appear in the activities list;
+               schedule="0" items only feed the "待辦事宜" rail.
+-->
+<activities>
+  <item id="1" course_id="5" schedule="1">
+    <course_code>[03CIT5002]</course_code>
+    <course_title>Wireless and Mobile Security</course_title>
+    <title>07 Lab</title>
+    <date_label>2026年10月20日</date_label>
+    <due>2026-10-28 23:59</due>
+    <due_display>26/10/28 23:59 (UTC+8)</due_display>
+    <description>無線網絡及流動裝置保安實驗，完成後提交實驗報告。</description>
+  </item>
+  <item id="2" course_id="3" schedule="1">
+    <course_code>[03CIT4062]</course_code>
+    <course_title>Penetration Testing</course_title>
+    <title>Classwork 04</title>
+    <date_label>2026年10月9日</date_label>
+    <due>2026-10-09 13:00</due>
+    <due_display>26/10/9 13:00 (UTC+8)</due_display>
+    <description>滲透測試課堂練習四。</description>
+  </item>
+  <item id="3" course_id="5" schedule="1">
+    <course_code>[03CIT5002]</course_code>
+    <course_title>Wireless and Mobile Security</course_title>
+    <title>Final Project Proposal</title>
+    <date_label>2026年11月4日</date_label>
+    <due>2026-11-11 23:59</due>
+    <due_display>26/11/11 23:59 (UTC+8)</due_display>
+    <description>期末專題計劃書，需列明題目、範圍及時間表。</description>
+  </item>
+  <item id="4" course_id="3" schedule="1">
+    <course_code>[03CIT4062]</course_code>
+    <course_title>Penetration Testing</course_title>
+    <title>Classwork 12</title>
+    <date_label>2026年10月2日</date_label>
+    <due>2026-10-16 23:59</due>
+    <due_display>26/10/16 23:59 (UTC+8)</due_display>
+    <description>滲透測試課堂練習十二。</description>
+  </item>
+  <item id="5" course_id="3" schedule="1">
+    <course_code>[03CIT4062]</course_code>
+    <course_title>Penetration Testing</course_title>
+    <title>Classwork 07</title>
+    <date_label>2026年11月13日</date_label>
+    <due>2026-11-27 23:59</due>
+    <due_display>26/11/27 23:59 (UTC+8)</due_display>
+    <description>滲透測試課堂練習七。</description>
+  </item>
+  <item id="6" course_id="3" schedule="1">
+    <course_code>[03CIT4062]</course_code>
+    <course_title>Penetration Testing</course_title>
+    <title>Classwork 03</title>
+    <date_label>2026年9月25日</date_label>
+    <due>2026-10-09 23:59</due>
+    <due_display>26/10/9 23:59 (UTC+8)</due_display>
+    <description>滲透測試課堂練習三。</description>
+  </item>
+  <item id="7" course_id="3" schedule="1">
+    <course_code>[03CIT4062]</course_code>
+    <course_title>Penetration Testing</course_title>
+    <title>Assignment 01</title>
+    <date_label>2026年10月30日</date_label>
+    <due>2026-11-27 23:59</due>
+    <due_display>26/11/27 23:59 (UTC+8)</due_display>
+    <description>滲透測試作業一，需提交測試報告。</description>
+  </item>
+  <item id="8" course_id="5" schedule="1">
+    <course_code>[03CIT5002]</course_code>
+    <course_title>Wireless and Mobile Security</course_title>
+    <title>Lab Exercise Title: Lab Environment Preparation: Bootable Kali USB and Wireless Adapter Verification</title>
+    <date_label>2026年9月8日</date_label>
+    <due>2026-09-13 23:59</due>
+    <due_display>26/9/13 23:59 (UTC+8)</due_display>
+    <description>建立 Kali Linux 可開機 USB 及驗證無線網絡適配器。</description>
+  </item>
+  <item id="9" course_id="5" schedule="1">
+    <course_code>[03CIT5002]</course_code>
+    <course_title>Wireless and Mobile Security</course_title>
+    <title>10 Lab</title>
+    <date_label>2026年11月17日</date_label>
+    <due>2026-11-24 23:59</due>
+    <due_display>26/11/24 23:59 (UTC+8)</due_display>
+    <description>無線網絡保安實驗十。</description>
+  </item>
+  <item id="10" course_id="5" schedule="1">
+    <course_code>[03CIT5002]</course_code>
+    <course_title>Wireless and Mobile Security</course_title>
+    <title>11 Lab</title>
+    <date_label>2026年11月24日</date_label>
+    <due>2026-12-02 23:59</due>
+    <due_display>26/12/2 23:59 (UTC+8)</due_display>
+    <description>無線網絡保安實驗十一。</description>
+  </item>
+  <item id="11" course_id="5" schedule="1">
+    <course_code>[03CIT5002]</course_code>
+    <course_title>Wireless and Mobile Security</course_title>
+    <title>12 Lab</title>
+    <date_label>2026年11月30日</date_label>
+    <due>2026-12-09 23:59</due>
+    <due_display>26/12/9 23:59 (UTC+8)</due_display>
+    <description>無線網絡保安實驗十二。</description>
+  </item>
+  <item id="12" course_id="2" schedule="0">
+    <course_code>[03CIT4060]</course_code>
+    <course_title>Information Security Management Systems</course_title>
+    <title>AC3: Final Project</title>
+    <date_label>2026年11月20日</date_label>
+    <due>2026-12-06 22:00</due>
+    <due_display>26/12/6 22:00 (UTC+8)</due_display>
+    <description>資訊保安管理系統期末專題（AC3）。</description>
+  </item>
+  <item id="100" course_id="1" schedule="0">
+    <course_code>[03CIT4053]</course_code>
+    <course_title>Technology for Web Development (HDPCYBEF)</course_title>
+    <title>Final Project Front-end Design</title>
+    <date_label>2026年11月5日</date_label>
+    <due>2026-12-05 23:59</due>
+    <due_display>26/12/5 23:59 (UTC+8)</due_display>
+    <description>以小組形式重現一個現有網站的主要頁面，並套用響應式版面設計。</description>
+    <group>New Group 2</group>
+    <members>
+      <member>HOCHUN HIN</member>
+      <member>KHANMUHAMMAD MUSTAFA</member>
+      <member>NGKING YAN</member>
+      <member>YUWING HIM</member>
+    </members>
+    <max_score>100</max_score>
+    <attempts_left>1</attempts_left>
+    <draft_saved>26/11/5 11:03</draft_saved>
+  </item>
+  <item id="101" course_id="1" schedule="0">
+    <course_code>[03CIT4053]</course_code>
+    <course_title>Technology for Web Development (HDPCYBEF)</course_title>
+    <title>Final Project Functionalities</title>
+    <date_label>2026年11月5日</date_label>
+    <due>2026-12-05 23:59</due>
+    <due_display>26/12/5 23:59 (UTC+8)</due_display>
+    <description>為前端專題加入 PHP + XML 動態功能，包括登入、註冊及密碼重設。</description>
+    <group>New Group 2</group>
+    <members>
+      <member>HOCHUN HIN</member>
+      <member>KHANMUHAMMAD MUSTAFA</member>
+      <member>NGKING YAN</member>
+      <member>YUWING HIM</member>
+    </members>
+    <max_score>100</max_score>
+    <attempts_left>1</attempts_left>
+    <draft_saved>26/11/26 09:41</draft_saved>
+  </item>
+</activities>
