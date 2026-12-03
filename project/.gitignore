@@ -1,0 +1,7 @@
+# Local secrets - never commit or submit
+includes/mail_config.local.php
+
+# Optional logs / OS files
+*.log
+.DS_Store
+Thumbs.db
