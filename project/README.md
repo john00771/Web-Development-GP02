@@ -30,7 +30,7 @@ Alternatively run PHP's built-in server from this folder:
 C:\xampp\php\php.exe -S 127.0.0.1:8000
 ```
 
-then open <http://127.0.0.1:8000/login.php>.
+then open <http://localhost/project>.
 
 > **Forgot-password email:** `forgot.php` sends the six-digit code through
 > PHPMailer + Gmail SMTP (`includes/mailer.php`). Put your Gmail address and
