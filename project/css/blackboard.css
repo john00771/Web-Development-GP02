@@ -371,4 +371,20 @@
   text-align: center;
 }
 
+/* =========================================================================
+   3. Courses (courses.php)
+   ========================================================================= */
+.courses-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 6px 0 70px 30px;
+}
+
+.courses-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-right: 4px;
+}
+
 
