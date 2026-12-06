@@ -47,7 +47,6 @@
     if (event.key === 'Escape') { setNav(false); }
   });
 
-
   /* ---------- Filters submit as soon as they change ---------- */
   document.querySelectorAll('[data-auto-submit]').forEach(function (select) {
     select.addEventListener('change', function () {
