@@ -1,0 +1,96 @@
+/*
+ * Group      : Group (TBC)
+ * Members    : HOCHUN HIN, KHANMUHAMMAD MUSTAFA, NGKING YAN, YUWING HIM
+ * Student IDs: TBC (to be filled in before submission)
+ * Date       : 3 December 2026
+ * Assignment : Final Project Part I & II - HKCT Single Sign-On Portal
+ * File       : css/course.css
+ * Purpose    : Course-content page (banner, tab bar, module list, staff rail)
+ *              and the assignment detail page (due date, group, grade rail).
+ */
+
+/* =========================================================================
+   1. Course top bar + tabs (shared by content.php and homework.php)
+   ========================================================================= */
+.course-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 50px;
+  padding: 0 16px;
+  background: #262626;
+  color: #fff;
+  font-size: 13px;
+}
+
+.course-topbar a {
+  color: #fff;
+}
+
+.course-topbar .home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  color: #fff;
+}
+
+.course-topbar .home-btn:hover {
+  background: #3d3d3d;
+}
+
+.course-topbar .course-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  font-size: 14px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.course-topbar .course-switch:hover {
+  background: #3d3d3d;
+  text-decoration: none;
+}
+
+.course-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.course-breadcrumb .crumb {
+  color: #dedede;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.course-breadcrumb .crumb:hover {
+  color: #fff;
+}
+
+.course-topbar .spacer {
+  flex: 1 1 auto;
+}
+
+.course-topbar .chart-btn {
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: #4a4a4a;
+  color: #fff;
+  font-size: 12px;
+}
+
+.course-topbar .chart-btn:hover {
+  background: #5c5c5c;
+  text-decoration: none;
+}
+
+
