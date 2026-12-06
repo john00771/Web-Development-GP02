@@ -41,3 +41,44 @@ $pageCss = $pageCss ?? [];
       <span class="avatar-circle" aria-hidden="true"><?= e(initials($userName)) ?></span>
       <span><?= e($userName) ?></span>
     </div>
+    <nav class="bb-nav" aria-label="Blackboard 主選單">
+      <a href="activities.php" class="<?= $bbActive === 'activities' ? 'active' : '' ?>">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5-6-3.5z"></path></svg>
+        <span>活動</span>
+      </a>
+      <a href="courses.php" class="<?= $bbActive === 'courses' ? 'active' : '' ?>">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4V5.5z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6V5.5z"></path></svg>
+        <span>課程</span>
+      </a>
+      <a href="activities.php#schedule" title="活動時間表">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg>
+        <span>行事曆</span>
+      </a>
+      <a href="faq.php" title="訊息與說明">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="m4 6.5 8 6 8-6"></path></svg>
+        <span>訊息</span>
+      </a>
+      <a href="courses.php" title="成績">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg>
+        <span>成績</span>
+      </a>
+      <a href="contact.php" title="工具與支援">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a3.5 3.5 0 0 0-4.9 4.9L4 17v3h3l5.6-5.6a3.5 3.5 0 0 0 4.9-4.9l-2.1 2.1-2.4-2.4 2.1-2.1z"></path></svg>
+        <span>工具</span>
+      </a>
+    </nav>
+    <div class="bb-nav-bottom">
+      <nav class="bb-nav" aria-label="帳戶">
+        <a href="logout.php" class="bb-logout">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H14"></path><path d="M17 8.5 20.5 12 17 15.5M10 12h10.5"></path></svg>
+          <span>登出</span>
+        </a>
+      </nav>
+      <div class="bb-legal">
+        <a href="faq.php">私隱權</a><span>·</span>
+        <a href="contact.php">條款</a><span>·</span>
+        <a href="contact.php">無障礙</a>
+      </div>
+    </div>
+  </aside>
+
