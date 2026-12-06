@@ -93,4 +93,74 @@
   text-decoration: none;
 }
 
+/* Logout is always reachable from the course pages, which have no sidebar. */
+.course-topbar .topbar-logout {
+  padding: 4px 8px;
+  color: #e8e8e8;
+  font-size: 13px;
+}
+
+.course-topbar .topbar-logout:hover {
+  background: #3d3d3d;
+  color: #fff;
+  text-decoration: none;
+}
+
+.course-topbar .avatar-circle {
+  width: 28px;
+  height: 28px;
+  flex-basis: 28px;
+  background: #6e6e6e;
+  font-size: 11px;
+}
+
+/* Secondary tab bar. */
+.course-tabs {
+  display: flex;
+  align-items: stretch;
+  height: 50px;
+  padding: 0 16px;
+  background: #262626;
+  border-top: 1px solid #3a3a3a;
+  overflow-x: auto;
+}
+
+.course-tabs a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-bottom: 3px solid transparent;
+  color: #e2e2e2;
+  font-size: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.course-tabs a:hover {
+  color: #fff;
+  background: #333;
+}
+
+.course-tabs a.active {
+  color: #fff;
+  border-bottom-color: #fff;
+  font-weight: 600;
+}
+
+.tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #8b5cf6;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
 
