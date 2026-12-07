@@ -32,7 +32,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_valid()) {
         $errors['general'] = '工作階段已過期，請重新整理頁面再試。';
     }
-    // Server-side validation - the second layer behind js/auth.js.
     if (!is_valid_name($old['name'])) {
         $errors['name'] = '請輸入有效的姓名（2-60 個字元，不可只有空白）。';
     }
