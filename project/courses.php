@@ -30,7 +30,6 @@ $courses = get_courses($term, $search, $filter);
 $total = count($courses);
 $courses = array_slice($courses, 0, $perPage);
 
-// Group the visible courses by term, keeping the XML term order.
 $terms = get_terms();
 $grouped = [];
 foreach ($terms as $termName) {
