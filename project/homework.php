@@ -17,9 +17,6 @@ require_login();
 
 $itemId = trim((string)($_GET['id'] ?? ''));
 
-// No id at all means this page was opened directly or reached from an old
-// bookmark; send the visitor to the activity list instead of showing an
-// empty "not found (id: )" page.
 if ($itemId === '') {
     header('Location: activities.php');
     exit;
