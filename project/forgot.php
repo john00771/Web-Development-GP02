@@ -20,7 +20,6 @@ if (current_user() !== null) {
     exit;
 }
 
-// Starting over clears any half-finished reset attempt.
 if (isset($_GET['restart'])) {
     unset($_SESSION['reset_email'], $_SESSION['reset_code'], $_SESSION['reset_expiry'],
         $_SESSION['reset_attempts'], $_SESSION['reset_verified'], $_SESSION['reset_sent']);
@@ -32,7 +31,6 @@ $error = '';
 $notice = '';
 $flash = take_flash();
 
-// Work out which step is active from the session state.
 if (!empty($_SESSION['reset_verified'])) {
     $step = 'reset';
 } elseif (!empty($_SESSION['reset_code'])) {
@@ -47,7 +45,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_valid()) {
         $error = '工作階段已過期，請重新整理頁面再試。';
     } elseif ($posted === 'request') {
-        // ---------- Step 1: request a verification code ----------
         $email = strtolower(trim($_POST['email'] ?? ''));
         if (!is_valid_email($email)) {
             $error = '請輸入有效的學校電郵或 Gmail 地址。';
@@ -57,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $code = generate_verification_code();
             $_SESSION['reset_email'] = $email;
             $_SESSION['reset_code'] = $code;
-            $_SESSION['reset_expiry'] = time() + 600; // valid for 10 minutes
+            $_SESSION['reset_expiry'] = time() + 600; 
             $_SESSION['reset_attempts'] = 0;
             $_SESSION['reset_verified'] = false;
             $_SESSION['reset_sent'] = send_verification_email($email, $code);
@@ -65,7 +62,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
     } elseif ($posted === 'verify') {
-        // ---------- Step 2: check the code ----------
         $code = trim($_POST['code'] ?? '');
         $stored = (string)($_SESSION['reset_code'] ?? '');
         $expiry = (int)($_SESSION['reset_expiry'] ?? 0);
@@ -87,7 +83,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash_redirect('驗證成功，請設定新密碼。', 'forgot.php');
         }
     } elseif ($posted === 'reset') {
-        // ---------- Step 3: set the new password ----------
         $password = (string)($_POST['password'] ?? '');
         $confirm = (string)($_POST['confirm'] ?? '');
 
@@ -108,7 +103,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Reload the step after an error inside a POST branch.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($_SESSION['reset_verified'])) {
         $step = 'reset';
