@@ -14,13 +14,11 @@ require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/auth.php';
 
-// Already signed in: the portal is the only sensible destination.
 if (current_user() !== null) {
     header('Location: index.php');
     exit;
 }
 
-// "使用其他帳戶" / "返回" clears the pending email.
 if (isset($_GET['restart'])) {
     unset($_SESSION['login_email']);
     header('Location: login.php');
@@ -36,7 +34,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_valid()) {
         $error = '工作階段已過期，請重新整理頁面再試。';
     } elseif (($_POST['step'] ?? '') === 'email') {
-        // Step 1 - validate the email and make sure the account exists.
         $email = strtolower(trim($_POST['email'] ?? ''));
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $error = '請輸入有效的電郵地址。';
@@ -48,7 +45,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
     } elseif (($_POST['step'] ?? '') === 'password') {
-        // Step 2 - compare the password with the bcrypt hash in users.xml.
         $email = $_SESSION['login_email'] ?? '';
         $password = (string)($_POST['password'] ?? '');
         $user = $email !== '' ? find_user($email) : null;
@@ -59,7 +55,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (!password_verify($password, (string)$user->password)) {
             $error = '帳號或密碼不正確。';
         } else {
-            // Success: store the minimum profile in the session.
             session_regenerate_id(true);
             $_SESSION['user'] = [
                 'email' => (string)$user->email,
