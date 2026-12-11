@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+  Group      : Group 2
+  Members    : HO CHUN HIN, KHAN MUHAMMAD MUSTAFA, NG KING YAN, YU WING HIM
+  Student IDs: 25530248
+  Date       : 11 December 2026
+  Assignment : Final Project Part I - HKCT Single Sign-On Portal (static HTML)
+  File       : login.html
+  Purpose    : Sign-in page. Reproduces the two-step Microsoft sign-in screen of
+               the reference website: the campus photo on the left and the white
+               panel on the right that first asks for the email address and then
+               for the password.
+  Framework  : Bootstrap 5.3 (official CDN) + css/style.css theme layer.
+-->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HKCT 港專 CT Single Sign-On Portal - 登入">
+  <title>登入 - HKCT SSO</title>
+
+  <!-- Bootstrap 5.3 CSS (official CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Project theme: brand colours, typography and the split-screen layout -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       Split screen: campus photograph on the left, sign-in panel on the right
+       ===================================================================== -->
+  <div class="auth-page">
+    <div class="row g-0 min-vh-100">
+
+      <!-- Left column: campus photograph taken from the reference sign-in page -->
+      <div class="col-lg-8 d-none d-lg-block auth-visual" role="img" aria-label="HKCT 港專校園"></div>
+
+      <!-- Right column: the white sign-in panel -->
+      <div class="col-lg-4 d-flex justify-content-center">
+        <main class="auth-panel">
+
+          <!-- HKCT logo links back to the portal home page -->
+          <a href="index.html" aria-label="HKCT 港專首頁">
+            <img class="auth-logo" src="img/hkct-logo.png" alt="HKCT 港專" width="86" height="86">
+          </a>
+
+          <!-- Step 1: ask for the student email address -->
+          <section id="stepEmail" aria-labelledby="stepEmailTitle">
+            <h1 class="auth-title" id="stepEmailTitle">登入</h1>
+
+            <form id="loginEmailForm" novalidate>
+              <div class="field-underline form-field">
+                <label for="email">電子郵件</label>
+                <input type="email" id="email" name="email" autocomplete="username"
+                       inputmode="email" placeholder="s2026001@student.hkct.edu.hk" required autofocus>
+              </div>
+
+              <a class="auth-link" href="forgot.html">無法存取您的帳戶嗎？</a>
+
+              <div class="auth-actions">
+                <button class="btn btn-primary" type="submit">下一步</button>
+              </div>
+            </form>
+
+            <p class="auth-register">還沒有帳戶？<a href="register.html">立即建立帳戶</a></p>
+
+            <div class="auth-help">
+              <strong>需要幫助?</strong>
+              <a href="faq.html">登入說明</a>
+              <a href="contact.html">聯絡資訊科技服務中心</a>
+            </div>
+
+            <button class="auth-options" type="button" data-bs-toggle="modal" data-bs-target="#loginOptionsModal">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="8.5" cy="12" r="3"></circle>
+                <path d="M11.5 12H21M18 12v3M15 12v2"></path>
+              </svg>
+              登入選項
+            </button>
+
+            <p class="auth-demo">
+              示範帳戶：<code>yuwinghim@student.hkct.edu.hk</code> / <code>Hkct@2026</code>
+            </p>
+          </section>
+          <!-- --------------------- end step 1 --------------------- -->
+
+          <!-- Step 2: password for the email entered in step 1 -->
+          <section id="stepPassword" hidden aria-labelledby="stepPasswordTitle">
+            <div class="auth-account">
+              <a class="auth-back" href="#" id="loginBack" aria-label="返回" title="返回">&#8592;</a>
+              <span id="loginAccountEmail">s2026001@student.hkct.edu.hk</span>
+            </div>
+
+            <h1 class="auth-title" id="stepPasswordTitle">輸入密碼</h1>
+
+            <form id="loginPasswordForm" novalidate>
+              <div class="field-underline form-field">
+                <label for="password">密碼</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+              </div>
+
+              <a class="auth-link" href="forgot.html">忘記密碼？</a>
+
+              <div class="auth-actions">
+                <button class="btn btn-primary" type="submit">登入</button>
+              </div>
+            </form>
+
+            <p class="mt-3"><a class="auth-link" href="#" id="useOtherAccount">使用其他帳戶</a></p>
+
+            <div class="auth-help">
+              <strong>需要幫助?</strong>
+              <a href="contact.html">聯絡資訊科技服務中心</a>
+            </div>
+          </section>
+          <!-- --------------------- end step 2 --------------------- -->
+
+          <!-- Footer links of the sign-in panel -->
+          <div class="auth-footer">
+            <a href="register.html">建立帳戶</a>
+            <a href="forgot.html">無法登入</a>
+            <a href="faq.html">私隱與 Cookie</a>
+            <a href="contact.html">使用條款</a>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== end split screen ===================== -->
+
+  <!-- Sign-in options dialog: explains how the demo sign-in works -->
+  <div class="modal fade" id="loginOptionsModal" tabindex="-1" aria-labelledby="loginOptionsTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="loginOptionsTitle">登入選項</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2">這是 HKCT CT Single Sign-On Portal 的前端示範版本，提供三種帳戶操作：</p>
+          <ul class="mb-0">
+            <li>使用示範帳戶登入：<code>yuwinghim@student.hkct.edu.hk</code></li>
+            <li>在<a href="register.html">建立帳戶</a>頁註冊新帳戶（示範）</li>
+            <li>在<a href="forgot.html">忘記密碼</a>頁重設密碼（示範）</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">明白</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== end sign-in options dialog ===================== -->
+
+  <!-- Bootstrap bundle (Popper included) powers the modal -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Sign-in behaviour: email step -> password step -->
+  <script src="js/auth.js"></script>
+</body>
+</html>

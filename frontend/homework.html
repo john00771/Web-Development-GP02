@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!--
+  Group      : Group 2
+  Members    : HO CHUN HIN, KHAN MUHAMMAD MUSTAFA, NG KING YAN, YU WING HIM
+  Student IDs: 25530248
+  Date       : 11 December 2026
+  Assignment : Final Project Part I - HKCT Single Sign-On Portal (static HTML)
+  File       : homework.html
+  Purpose    : Item detail page. Reproduces the Blackboard assessment view of the
+               reference screenshot: the serif assignment title, the due-date
+               box, the group members and the grade / attempt card on the right.
+  Framework  : Bootstrap 5.3 (official CDN) + css/style.css + css/blackboard.css.
+-->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Blackboard Learn - HKCT 港專功課詳情">
+  <title>Final Project Front-end Design - Blackboard</title>
+
+  <!-- Bootstrap 5.3 CSS (official CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Shared theme + Blackboard page styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/blackboard.css">
+</head>
+<body class="bb-body">
+
+  <!-- =====================================================================
+       Blackboard course top bar: home, course switcher, breadcrumb, account
+       ===================================================================== -->
+  <header class="course-topbar">
+    <a class="home-btn" href="activities.html" aria-label="Blackboard 首頁" title="Blackboard 首頁">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="m4 11 8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path>
+      </svg>
+    </a>
+    <a class="course-switch" href="courses.html">
+      課程
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+    </a>
+    <nav class="course-breadcrumb" aria-label="麵包屑">
+      <a class="crumb crumb-optional" href="content.html">[03CIT4053] - Technology for Web Development (HDPCYBEF)</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb">Final Project Front-end Design</span>
+    </nav>
+    <span class="spacer"></span>
+    <a class="chart-btn" href="courses.html">圖表</a>
+    <a class="topbar-logout" href="login.html">登出</a>
+    <span class="avatar-circle" title="YU WING HIM">YH</span>
+  </header>
+  <!-- ===================== end course top bar ===================== -->
+
+  <!-- =====================================================================
+       Item detail: title, due date, assessment type, group members, grade card
+       ===================================================================== -->
+  <div class="hw-page">
+    <h1 class="hw-title">Final Project Front-end Design</h1>
+
+    <div class="row g-3 g-lg-5">
+
+      <!-- Left column: the details of the assessment -->
+      <div class="col-lg-8 hw-main">
+
+        <!-- Due date box -->
+        <h2 class="hw-section-title">詳細資料</h2>
+        <div class="hw-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="15" rx="1.5"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path>
+          </svg>
+          <span>評估截止日期: 26/12/5 23:59 (UTC+8)</span>
+        </div>
+
+        <!-- Assessment type and group -->
+        <h2 class="hw-section-title">測驗詳細資料</h2>
+        <p class="hw-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="9" cy="8.5" r="3"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0"></path>
+            <circle cx="17" cy="9.5" r="2.3"></circle><path d="M15.5 14.4A4.5 4.5 0 0 1 20.5 19"></path>
+          </svg>
+          小組作業
+        </p>
+        <p class="hw-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="9" cy="8.5" r="3"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0"></path>
+            <circle cx="17" cy="9.5" r="2.3"></circle><path d="M15.5 14.4A4.5 4.5 0 0 1 20.5 19"></path>
+          </svg>
+          <a href="#" class="js-soon" data-soon="小組">New Group 2</a>
+        </p>
+
+        <!-- Group members of the assignment -->
+        <h2 class="members-title">小組成員（4 人）</h2>
+
+        <div class="member-row">
+          <span class="avatar-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="#9a9a9a" aria-hidden="true">
+              <circle cx="12" cy="9" r="3.6"></circle>
+              <path d="M4.8 20c0-3.5 3.2-5.6 7.2-5.6s7.2 2.1 7.2 5.6z"></path>
+            </svg>
+          </span>
+          <span>HOCHUN HIN</span>
+        </div>
+
+        <div class="member-row">
+          <span class="avatar-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="#9a9a9a" aria-hidden="true">
+              <circle cx="12" cy="9" r="3.6"></circle>
+              <path d="M4.8 20c0-3.5 3.2-5.6 7.2-5.6s7.2 2.1 7.2 5.6z"></path>
+            </svg>
+          </span>
+          <span>KHANMUHAMMAD MUSTAFA</span>
+        </div>
+
+        <div class="member-row">
+          <span class="avatar-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="#9a9a9a" aria-hidden="true">
+              <circle cx="12" cy="9" r="3.6"></circle>
+              <path d="M4.8 20c0-3.5 3.2-5.6 7.2-5.6s7.2 2.1 7.2 5.6z"></path>
+            </svg>
+          </span>
+          <span>NGKING YAN</span>
+        </div>
+
+        <div class="member-row">
+          <span class="avatar-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="#9a9a9a" aria-hidden="true">
+              <circle cx="12" cy="9" r="3.6"></circle>
+              <path d="M4.8 20c0-3.5 3.2-5.6 7.2-5.6s7.2 2.1 7.2 5.6z"></path>
+            </svg>
+          </span>
+          <span>YUWING HIM</span>
+        </div>
+
+        <!-- Short description copied from the module content -->
+        <h2 class="hw-section-title">作業說明</h2>
+        <p style="font-size:14px;color:#424242;max-width:720px">
+          以小組形式重現一個現有網站的主要頁面，並套用響應式版面設計。完成後提交 HTML、CSS、JavaScript
+          及圖片檔案，並在簡報中說明頁面結構、導覽邏輯及版面重現的取捨。
+        </p>
+      </div>
+      <!-- ===================== end detail column ===================== -->
+
+      <!-- Right column: grade and attempt card -->
+      <aside class="col-lg-4" aria-label="成績">
+        <section class="grade-card">
+          <h2>成績/試</h2>
+
+          <div class="grade-row">
+            <span class="label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 14v3M12 10v7M16 12v5"></path>
+              </svg>
+              最高分數
+            </span>
+            <span class="value">100 分</span>
+          </div>
+          <p class="grade-note">草稿儲存於 26/11/5 11:03</p>
+
+          <div class="grade-row">
+            <span class="label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M6 4h9l3 3v13H6z"></path><path d="M9 12h6M9 16h4"></path>
+              </svg>
+              嘗試：剩餘 1 次嘗試
+            </span>
+          </div>
+
+          <button class="btn btn-dark btn-block" type="button" id="continueAttempt">繼續嘗試</button>
+        </section>
+      </aside>
+      <!-- ===================== end grade card ===================== -->
+    </div>
+  </div>
+  <!-- ===================== end item detail ===================== -->
+
+  <!-- Floating help button back to the contact page -->
+  <a class="help-fab" href="contact.html" aria-label="需要協助？聯絡我們" title="需要協助？">?</a>
+
+  <!-- Bootstrap bundle (Popper included) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Shared toast helper + Blackboard behaviour (demo buttons) -->
+  <script src="js/main.js"></script>
+  <script src="js/blackboard.js"></script>
+</body>
+</html>

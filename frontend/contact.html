@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!--
+  Group      : Group 2
+  Members    : HO CHUN HIN, KHAN MUHAMMAD MUSTAFA, NG KING YAN, YU WING HIM
+  Student IDs: 25530248
+  Date       : 11 December 2026
+  Assignment : Final Project Part I - HKCT Single Sign-On Portal (static HTML)
+  File       : contact.html
+  Purpose    : Contact page. Reuses the SSO shell and shows the contact form,
+               the details of the IT Services Centre and the response-time
+               information. The form is validated in the browser only.
+  Framework  : Bootstrap 5.3 (official CDN) + css/style.css theme layer.
+-->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HKCT 港專 CT Single Sign-On Portal - 聯絡我們">
+  <title>聯絡我們 Contact - CT Single Sign-On Portal</title>
+
+  <!-- Bootstrap 5.3 CSS (official CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Project theme: brand colours, typography and the SSO layout -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="sso-body">
+
+  <!-- =====================================================================
+       Microsoft 365 style top bar: waffle launcher, search, account menu
+       ===================================================================== -->
+  <header class="o365-bar">
+    <!-- Waffle button opens the Bootstrap offcanvas page launcher -->
+    <button class="waffle-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#appLauncher"
+            aria-controls="appLauncher" aria-label="應用程式清單" title="應用程式清單">
+      <span class="waffle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+
+    <!-- Decorative site search (the contact page has no application list) -->
+    <form class="o365-search" role="search" onsubmit="return false;">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input type="search" placeholder="Search this site" aria-label="Search this site">
+    </form>
+
+    <!-- Settings, help and the signed-in student's account menu -->
+    <div class="o365-right">
+      <button class="o365-icon-btn" type="button" aria-label="設定" title="設定">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+        </svg>
+      </button>
+      <a class="o365-icon-btn" href="faq.html" aria-label="說明" title="說明">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+      </a>
+
+      <!-- Account menu built with the Bootstrap dropdown component -->
+      <div class="o365-account dropdown">
+        <a class="o365-avatar" href="#" role="button" data-bs-toggle="dropdown"
+           aria-expanded="false" aria-label="帳戶選單" title="YU WING HIM">YH</a>
+        <div class="dropdown-menu dropdown-menu-end account-menu">
+          <div class="account-name">
+            YU WING HIM
+            <span>yuwinghim@student.hkct.edu.hk</span>
+          </div>
+          <a class="dropdown-item" href="index.html">我的應用程式</a>
+          <a class="dropdown-item" href="faq.html">常見問題</a>
+          <a class="dropdown-item" href="contact.html">聯絡我們</a>
+          <a class="dropdown-item account-logout" href="login.html">登出</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- ===================== end Microsoft 365 top bar ===================== -->
+
+  <!-- Page launcher: every page of the site is reachable from the waffle menu -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="appLauncher" aria-labelledby="appLauncherLabel">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="appLauncherLabel">所有頁面</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="關閉"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled d-grid gap-2 mb-0">
+        <li><a class="d-block py-2" href="index.html">我的應用程式（首頁）</a></li>
+        <li><a class="d-block py-2" href="login.html">登入</a></li>
+        <li><a class="d-block py-2" href="register.html">建立帳戶</a></li>
+        <li><a class="d-block py-2" href="forgot.html">忘記密碼</a></li>
+        <li><a class="d-block py-2" href="activities.html">Blackboard 活動（項目列表）</a></li>
+        <li><a class="d-block py-2" href="courses.html">Blackboard 課程</a></li>
+        <li><a class="d-block py-2" href="content.html">課程內容</a></li>
+        <li><a class="d-block py-2" href="homework.html">功課詳情（項目詳情）</a></li>
+        <li><a class="d-block py-2" href="faq.html">常見問題 FAQ</a></li>
+        <li><a class="d-block py-2" href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </div>
+  <!-- ===================== end page launcher ===================== -->
+
+  <!-- =====================================================================
+       HKCT product header: cream gradient band with logo and product name
+       ===================================================================== -->
+  <div class="site-head">
+    <a class="site-brand" href="index.html">
+      <img src="img/hkct-logo.png" alt="HKCT 港專" width="82" height="82">
+      <span>CT Single Sign-On Portal</span>
+    </a>
+  </div>
+  <!-- ===================== end product header ===================== -->
+
+  <!-- =====================================================================
+       White canvas: contact form, IT Services Centre details and checklist
+       ===================================================================== -->
+  <main class="site-canvas">
+
+    <!-- Breadcrumb-style link back to the portal home page -->
+    <div class="portal-section pb-0">
+      <a class="see-all" href="index.html">← 返回 SSO 首頁</a>
+    </div>
+
+    <!-- Contact form + help details -->
+    <section class="portal-section" id="contact" aria-labelledby="contactHeading">
+      <div class="section-heading">
+        <div>
+          <h2 id="contactHeading">聯絡我們 Contact</h2>
+          <p>查詢帳戶、登入或 Blackboard 使用問題，歡迎留言。</p>
+        </div>
+      </div>
+
+      <div class="contact-panel">
+        <div class="row g-4">
+          <!-- Contact form: validated by js/main.js, nothing is submitted -->
+          <div class="col-lg-8">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="c-name">姓名 Name</label>
+                  <input class="form-control" type="text" id="c-name" name="name" maxlength="60" autocomplete="name" required>
+                </div>
+                <div class="form-field">
+                  <label for="c-email">電郵 Email</label>
+                  <input class="form-control" type="email" id="c-email" name="email" autocomplete="email" required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="c-subject">主題 Subject</label>
+                <input class="form-control" type="text" id="c-subject" name="subject" maxlength="120"
+                       placeholder="例如：無法登入 Blackboard">
+              </div>
+
+              <div class="form-field">
+                <label for="c-message">訊息 Message</label>
+                <textarea class="form-control" id="c-message" name="message" rows="6" maxlength="2000"
+                          placeholder="請描述你遇到的問題，並提供學號及使用的瀏覽器。" required></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit">送出 Send</button>
+            </form>
+          </div>
+
+          <!-- Help details of the IT Services Centre -->
+          <div class="col-lg-4">
+            <aside class="contact-info">
+              <h3>資訊科技服務中心</h3>
+              <p>電郵：<a href="mailto:ithelp@hkct.edu.hk">ithelp@hkct.edu.hk</a></p>
+              <p>電話：(852) 2926 1222</p>
+              <p>服務時間：星期一至五 09:00–18:00</p>
+              <p>地址：香港新界沙田馬鞍山鞍誠街 2 號</p>
+              <p class="mt-3"><a href="faq.html">先查看常見問題 →</a></p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Short checklist that reduces the number of support emails -->
+    <section class="portal-section pt-0" aria-labelledby="beforeTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="beforeTitle" class="h4">聯絡前可以先檢查</h2>
+          <p>大部分登入問題都可以在幾分鐘內自行解決。</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="border rounded p-3 h-100 bg-white">
+            <h3 class="h6 mb-2">1. 密碼是否符合規則</h3>
+            <p class="mb-0 text-body-secondary" style="font-size:13px">至少 8 個字元，需包含大寫字母、小寫字母及數字。</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="border rounded p-3 h-100 bg-white">
+            <h3 class="h6 mb-2">2. 電郵地址是否正確</h3>
+            <p class="mb-0 text-body-secondary" style="font-size:13px">只接受 student.hkct.edu.hk、student.ctihe.edu.hk 或 gmail.com。</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="border rounded p-3 h-100 bg-white">
+            <h3 class="h6 mb-2">3. 瀏覽器是否更新</h3>
+            <p class="mb-0 text-body-secondary" style="font-size:13px">建議使用最新版本的 Edge、Chrome 或 Safari，並先清除快取。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ===================== end white canvas ===================== -->
+
+  <!-- =====================================================================
+       Site footer: copyright and links that keep every page reachable
+       ===================================================================== -->
+  <footer class="site-footer">
+    <span>&copy; <span data-current-year>2026</span> HKCT 港專. All rights reserved.</span>
+    <nav aria-label="頁尾連結">
+      <a href="index.html">我的應用程式</a>
+      <a href="login.html">登入</a>
+      <a href="register.html">建立帳戶</a>
+      <a href="forgot.html">忘記密碼</a>
+      <a href="activities.html">Blackboard 活動</a>
+      <a href="courses.html">課程</a>
+      <a href="homework.html">功課詳情</a>
+      <a href="faq.html">常見問題</a>
+      <a href="contact.html">聯絡我們</a>
+    </nav>
+  </footer>
+  <!-- ===================== end site footer ===================== -->
+
+  <!-- Bootstrap bundle (Popper included) powers the dropdowns -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Shared behaviour of the SSO pages (toast + contact validation) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

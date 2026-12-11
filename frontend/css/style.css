@@ -1,0 +1,1187 @@
+/*
+ * Group      : Group 2
+ * Members    : HO CHUN HIN, KHAN MUHAMMAD MUSTAFA, NG KING YAN, YU WING HIM
+ * Student IDs: 25530248
+ * Date       : 11 December 2026
+ * Assignment : Final Project Part I - HKCT Single Sign-On Portal (static HTML)
+ * File       : css/style.css
+ * Purpose    : Shared design system for every page: design tokens, base
+ *              typography, buttons, form fields, the Microsoft 365 top bar, the
+ *              SSO portal pages, the sign-in pages and the site footer.
+ * Framework  : Bootstrap 5.3 (loaded from the official CDN) provides the grid,
+ *              the responsive utilities and the interactive components
+ *              (offcanvas, accordion, toast). This file is the small theme layer
+ *              that reproduces the colours, spacing and type of the reference
+ *              website; it never replaces Bootstrap's layout system.
+ * Palette    : Colour Hunt palette "1B4965 / 0078D4 / F3F2F1 / B40000"
+ *              (Microsoft blue family used by the reference SSO and Blackboard).
+ */
+
+/* =========================================================================
+   1. Design tokens
+   ========================================================================= */
+
+/* One token block keeps colours, type and shadows identical on all 10 pages. */
+:root {
+  --font-sans: "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", "Noto Serif TC", serif;
+
+  /* Brand + interface colours taken from the reference portal. */
+  --ms-blue: #0078d4;
+  --ms-blue-dark: #0067b8;
+  --ms-blue-darker: #005a9e;
+  --ms-bg: #f3f2f1;
+  --ink: #242424;
+  --muted: #616161;
+  --line: #e1dfdd;
+  --white: #ffffff;
+
+  /* Blackboard colours (dark rail, red overdue text, violet accent). */
+  --bb-ink: #262626;
+  --bb-body: #f8f8f8;
+  --bb-sidebar: #262626;
+  --bb-border: #dedede;
+  --bb-muted: #666666;
+  --bb-link: #0066b2;
+  --bb-red: #b40000;
+  --bb-violet: #6b4eff;
+
+  /* Two elevation levels, copied from the Fluent design of the reference. */
+  --shadow-1: 0 1.6px 3.6px rgba(0, 0, 0, .10), 0 0.3px 0.9px rgba(0, 0, 0, .07);
+  --shadow-2: 0 6.4px 14.4px rgba(0, 0, 0, .13), 0 1.2px 3.6px rgba(0, 0, 0, .11);
+
+  /* Re-point Bootstrap's own variables so its components inherit the theme. */
+  --bs-primary: #0067b8;
+  --bs-primary-rgb: 0, 103, 184;
+  --bs-body-color: #242424;
+  --bs-body-bg: #ffffff;
+  --bs-border-color: #e1dfdd;
+  --bs-link-color: #0067b8;
+  --bs-link-hover-color: #005a9e;
+  --bs-font-sans-serif: "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", Arial, sans-serif;
+  --bs-body-font-size: 15px;
+}
+
+/* =========================================================================
+   2. Base styles
+   ========================================================================= */
+
+/* Body baseline: the reference site uses 15px Segoe UI on a light canvas. */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings inherit the same neutral ink colour as the reference pages. */
+h1, h2, h3, h4, h5, h6 {
+  color: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Paragraphs keep a comfortable measure without extra bottom margins. */
+p {
+  margin: 0;
+}
+
+/* Links use the Microsoft blue and stay underlined only on hover. */
+a {
+  color: var(--ms-blue-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--ms-blue-darker);
+  text-decoration: underline;
+}
+
+/* Images never overflow their column (needed by the responsive screens). */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Keyboard focus stays visible on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--ms-blue-dark);
+  outline-offset: 2px;
+}
+
+/* Screen-reader-only helper used for extra labels. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================================
+   3. Bootstrap theme tweaks
+   ========================================================================= */
+
+/* Bootstrap buttons: square-ish corners and Microsoft blue, like the portal. */
+.btn {
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 20px;
+}
+
+/* Primary button colour matches the "下一步 / 登入" actions of the reference. */
+.btn-primary {
+  --bs-btn-bg: #0067b8;
+  --bs-btn-border-color: #0067b8;
+  --bs-btn-hover-bg: #005a9e;
+  --bs-btn-hover-border-color: #005a9e;
+  --bs-btn-active-bg: #005a9e;
+  --bs-btn-active-border-color: #005a9e;
+}
+
+/* Dark button is used by the Blackboard "繼續嘗試" action. */
+.btn-dark {
+  --bs-btn-bg: #171717;
+  --bs-btn-border-color: #171717;
+}
+
+/* Form controls inherit the 2px radius and 40px height used across the site. */
+.form-control {
+  min-height: 40px;
+  border-radius: 2px;
+  border-color: #8a8886;
+  font-size: 15px;
+}
+
+/* Focus ring follows the reference's single blue outline instead of a glow. */
+.form-control:focus {
+  border-color: var(--ms-blue-dark);
+  box-shadow: 0 0 0 1px var(--ms-blue-dark);
+}
+
+/* Bootstrap accordion is restyled to look like the reference FAQ list. */
+.accordion {
+  --bs-accordion-border-color: #edebe9;
+  --bs-accordion-border-radius: 4px;
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 2px rgba(0, 103, 184, .35);
+  --bs-accordion-active-bg: #ffffff;
+  --bs-accordion-active-color: #1b1b1b;
+}
+
+/* Each FAQ row uses compact 14px type and a light divider. */
+.accordion-button {
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b1b1b;
+}
+
+/* The open row keeps a white background so the answer area stays readable. */
+.accordion-button:not(.collapsed) {
+  background: #ffffff;
+  box-shadow: inset 0 -1px 0 #edebe9;
+}
+
+/* Answer text uses the same 14px grey as the reference help content. */
+.accordion-body {
+  padding: 12px 18px 16px;
+  font-size: 14px;
+  color: #424242;
+  line-height: 1.6;
+}
+
+/* Bootstrap toast is used for the "demo only" messages. */
+.toast {
+  --bs-toast-bg: #1b1b1b;
+  --bs-toast-color: #ffffff;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* Breadcrumb (course pages) keeps the Blackboard muted grey styling. */
+.breadcrumb {
+  --bs-breadcrumb-divider-color: #dedede;
+  --bs-breadcrumb-item-active-color: #dedede;
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================================================
+   4. Microsoft 365 top bar (shared by the SSO pages)
+   ========================================================================= */
+
+/* The 48px blue bar with the waffle, the search box and the account avatar. */
+.o365-bar {
+  position: relative;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 18px;
+  background: var(--ms-blue);
+  color: #fff;
+}
+
+/* Square hover target used by the waffle and the icon buttons. */
+.waffle-btn,
+.o365-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: #fff;
+}
+
+/* Light overlay on hover, as in the reference Microsoft bar. */
+.waffle-btn:hover,
+.o365-icon-btn:hover {
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+}
+
+/* The waffle is a 3 x 3 grid of 4px dots drawn with CSS. */
+.waffle {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  grid-template-rows: repeat(3, 4px);
+  gap: 3px;
+}
+
+/* One dot of the waffle icon. */
+.waffle i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 1px;
+}
+
+/* Centred site search field of the Microsoft bar. */
+.o365-search {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 510px;
+  max-width: 42vw;
+  transform: translateX(-50%);
+}
+
+/* White rounded input with the magnifier icon on the left. */
+.o365-search input {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px 0 36px;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  background: #fff;
+  color: #323130;
+  font-size: 14px;
+}
+
+/* Search icon is positioned inside the input. */
+.o365-search .search-icon {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  color: #605e5c;
+}
+
+/* Right-hand group: settings, help and the account avatar. */
+.o365-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* Round initials avatar of the signed-in student. */
+.o365-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: #8764b8;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+/* Avatar menu wrapper (Bootstrap dropdown is used for the interaction). */
+.o365-account {
+  position: relative;
+  margin-left: 10px;
+}
+
+/* Account panel anchored under the avatar. */
+.account-menu {
+  min-width: 250px;
+  padding: 6px 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: var(--shadow-2);
+  font-size: 14px;
+}
+
+/* Signed-in name + email block at the top of the account menu. */
+.account-menu .account-name {
+  padding: 8px 16px 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #edebe9;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Secondary line of the account block (the student email address). */
+.account-menu .account-name span {
+  display: block;
+  margin-top: 2px;
+  color: #605e5c;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Menu links share the same 9px padding as the reference account menu. */
+.account-menu .dropdown-item {
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+/* Logout sits below a divider and uses the destructive red. */
+.account-menu .account-logout {
+  margin-top: 6px;
+  border-top: 1px solid #edebe9;
+  padding-top: 10px;
+  color: #a4262c;
+  font-weight: 600;
+}
+
+/* =========================================================================
+   5. HKCT page header and white canvas
+   ========================================================================= */
+
+/* Cream-to-pink gradient band that carries the HKCT logo and product name. */
+.site-head {
+  display: flex;
+  align-items: center;
+  min-height: 108px;
+  padding: 0 clamp(18px, 8vw, 134px);
+  background: linear-gradient(100deg, #fdf9f3 0%, #fefcfa 48%, #fceff1 78%, #f7eaf4 100%);
+}
+
+/* Brand lock-up: logo plus the "CT Single Sign-On Portal" label. */
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  color: #1b1b1b;
+}
+
+/* The logo keeps its intrinsic aspect ratio. */
+.site-brand img {
+  width: 82px;
+}
+
+/* Product name next to the logo. */
+.site-brand span {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* White canvas that holds the portal, matching the SharePoint page body. */
+.site-canvas {
+  position: relative;
+  margin: 0 12px;
+  min-height: 640px;
+  padding-bottom: 70px;
+  border-radius: 3px 3px 0 0;
+  background: #fff;
+  box-shadow: var(--shadow-1);
+}
+
+/* Small "Share / …" toolbar in the top-right corner of the canvas. */
+.canvas-toolbar {
+  position: absolute;
+  right: 24px;
+  top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #605e5c;
+  font-size: 13px;
+}
+
+/* Toolbar buttons look like plain text with an icon. */
+.canvas-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: #605e5c;
+  font-size: 13px;
+}
+
+/* Toolbar hover state. */
+.canvas-toolbar button:hover {
+  color: #1b1b1b;
+}
+
+/* Toolbar icons are 16px so they align with the 13px labels. */
+.canvas-toolbar svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* =========================================================================
+   6. SSO portal: hero illustration + "My Apps" grid
+   ========================================================================= */
+
+/* Generous top padding reproduces the empty space below the page header. */
+.portal {
+  padding: 74px clamp(20px, 5vw, 60px) 30px;
+}
+
+/* Hero illustration keeps its 583 x 578 proportions. */
+.portal-hero img {
+  width: 100%;
+  border-radius: 2px;
+}
+
+/* "My Apps" heading above the two app columns. */
+.portal-apps h2 {
+  margin: 6px 0 14px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1b1b1b;
+}
+
+/* Two fixed-width columns filled top-to-bottom, exactly like the reference:
+   the first twelve apps fill column one before column two starts. */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 302px));
+  grid-template-rows: repeat(12, 64px);
+  grid-auto-flow: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One application tile: 40px icon + name, 64px tall. */
+.app-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 4px 8px 4px 2px;
+  border-radius: 4px;
+  color: #323130;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* Tile hover shows the light grey background used by SharePoint. */
+.app-tile:hover {
+  background: #f3f2f1;
+  color: #323130;
+  text-decoration: none;
+}
+
+/* App icons are contained in a 40px square so logos of any shape align. */
+.app-tile img {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* Long application names wrap instead of overflowing the tile. */
+.app-tile .app-name {
+  min-width: 0;
+}
+
+/* Message shown when the search box filters every app out. */
+.apps-empty {
+  padding: 24px 8px;
+  color: #605e5c;
+  font-size: 14px;
+}
+
+/* =========================================================================
+   7. Sections used by FAQ / Contact (portal + standalone pages)
+   ========================================================================= */
+
+/* Content section inside the portal, aligned with the hero illustration. */
+.portal-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 34px clamp(20px, 5vw, 60px) 8px;
+}
+
+/* Embedded sections sit closer to the apps grid than standalone pages. */
+.portal-section.is-embedded {
+  max-width: none;
+  margin: 0;
+}
+
+/* Heading row: title on the left, "see all" link on the right. */
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+/* Section title (24px, matching the "My Apps" heading). */
+.section-heading h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1b1b1b;
+}
+
+/* Short explanation under a section title. */
+.section-heading p {
+  margin-top: 4px;
+  color: #605e5c;
+  font-size: 13px;
+}
+
+/* "查看全部 / 開啟頁面" link at the right of a heading. */
+.section-heading .see-all {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Small category chip shown next to every FAQ question. */
+.faq-category {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: #f3f2f1;
+  color: #605e5c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Two-column contact panel: form on the left, help details on the right. */
+.contact-panel {
+  padding: 22px;
+  border: 1px solid #edebe9;
+  border-radius: 4px;
+  background: #fff;
+}
+
+/* Two fields per row on wide screens (name / email). */
+.contact-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+
+/* Each contact field keeps the 14px vertical rhythm of the reference form. */
+.contact-form .form-field {
+  margin-bottom: 14px;
+}
+
+/* Small grey label above every contact field. */
+.contact-form .form-field label {
+  display: block;
+  margin-bottom: 4px;
+  color: #605e5c;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Contact textarea can be resized vertically only. */
+.contact-form textarea {
+  resize: vertical;
+}
+
+/* Help details column separated by a vertical rule. */
+.contact-info {
+  padding-left: 24px;
+  border-left: 1px solid #edebe9;
+  color: #424242;
+  font-size: 13px;
+}
+
+/* Heading of the help details block. */
+.contact-info h3 {
+  margin-bottom: 10px;
+  color: #1b1b1b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Each help line keeps 8px spacing. */
+.contact-info p {
+  margin-bottom: 8px;
+}
+
+/* Links inside the help block use the brand blue. */
+.contact-info a {
+  color: var(--ms-blue-dark);
+}
+
+/* =========================================================================
+   8. Sign-in / registration pages (split screen)
+   ========================================================================= */
+
+/* Full-height split screen: campus photo on the left, white panel on the right. */
+.auth-page {
+  min-height: 100vh;
+  background: #fff;
+}
+
+/* Left photo column (hidden on phones by the media query below). */
+.auth-visual {
+  min-height: 100vh;
+  background-color: #6f6f6f;
+  background-image: url("../img/login-bg.jpg");
+  background-position: center top;
+  background-size: cover;
+}
+
+/* The white sign-in panel is 500px wide, as measured on the reference page. */
+.auth-panel {
+  width: 100%;
+  max-width: 500px;
+  min-height: 100vh;
+  padding: 58px 44px 22px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+/* Registration and password-reset panels need room for two form columns. */
+.auth-panel--wide {
+  max-width: 620px;
+}
+
+/* HKCT logo at the top of the panel. */
+.auth-logo {
+  width: 86px;
+  margin-bottom: 4px;
+}
+
+/* Page title of the sign-in / register / reset screen. */
+.auth-title {
+  margin: 20px 0 6px;
+  color: #1b1b1b;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Explanatory line under the title. */
+.auth-subtitle {
+  margin-bottom: 24px;
+  color: #424242;
+  font-size: 14px;
+}
+
+/* Microsoft-style underline field (email and password steps). */
+.field-underline {
+  margin-bottom: 24px;
+  padding-top: 2px;
+}
+
+/* Small label above the underlined input. */
+.field-underline > label {
+  display: block;
+  margin-bottom: 2px;
+  color: #605e5c;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Single-line input with only a bottom border, as on the Microsoft login. */
+.field-underline input {
+  width: 100%;
+  height: 34px;
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 1px solid #605e5c;
+  border-radius: 0;
+  background: transparent;
+  font-size: 15px;
+}
+
+/* Focus state: the underline turns Microsoft blue. */
+.field-underline input:focus {
+  outline: 0;
+  border-bottom: 1px solid var(--ms-blue-dark);
+  box-shadow: 0 1px 0 0 var(--ms-blue-dark);
+}
+
+/* Generic field block used by the register / reset / contact forms. */
+.form-field {
+  margin-bottom: 20px;
+}
+
+/* Bold 13px label above a boxed field. */
+.form-field > label {
+  display: block;
+  margin-bottom: 6px;
+  color: #323130;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Inline field error in the destructive red. */
+.field-error {
+  margin-top: 6px;
+  color: #a4262c;
+  font-size: 12px;
+}
+
+/* Grey helper line under a field. */
+.field-hint {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Blue text link used on the auth pages. */
+.auth-link {
+  display: inline-block;
+  color: var(--ms-blue-dark);
+  font-size: 13px;
+}
+
+/* Right-aligned primary action row ("下一步", "登入", "建立帳戶"). */
+.auth-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+
+/* The auth buttons are 32px tall like the reference sign-in button. */
+.auth-actions .btn {
+  min-width: 104px;
+  height: 32px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* "需要幫助?" block with two links. */
+.auth-help {
+  margin-top: 30px;
+  color: #1b1b1b;
+  font-size: 13px;
+}
+
+/* Bold first line of the help block. */
+.auth-help strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+/* Help links stack on separate lines. */
+.auth-help a {
+  display: block;
+  line-height: 1.9;
+}
+
+/* "還沒有帳戶？立即建立帳戶" prompt. */
+.auth-register {
+  margin-top: 22px;
+  color: #1b1b1b;
+  font-size: 14px;
+}
+
+/* The register link inside the prompt is bold and blue. */
+.auth-register a {
+  color: var(--ms-blue-dark);
+  font-weight: 600;
+}
+
+/* "登入選項" outlined button at the bottom of the sign-in panel. */
+.auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  margin-top: 46px;
+  border: 1px solid #d1d1d1;
+  background: #fff;
+  color: #1b1b1b;
+  font-size: 14px;
+}
+
+/* Light grey hover of the sign-in options button. */
+.auth-options:hover {
+  background: #f3f2f1;
+}
+
+/* Footer links of the auth pages, pinned to the bottom of the panel. */
+.auth-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: auto;
+  padding-top: 36px;
+  color: #666;
+  font-size: 12px;
+}
+
+/* Footer links stay muted grey until hovered. */
+.auth-footer a {
+  color: #666;
+}
+
+/* Selected account row on the password step (back arrow + email). */
+.auth-account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  color: #1b1b1b;
+  font-size: 14px;
+}
+
+/* Round back button that returns to the email step. */
+.auth-account .auth-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--ms-blue-dark);
+}
+
+/* Back button hover. */
+.auth-account .auth-back:hover {
+  background: #edebe9;
+  text-decoration: none;
+}
+
+/* Two-column form grid for registration (name / student ID side by side). */
+.auth-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+
+/* Wide field that spans both columns of the auth form grid. */
+.auth-form-grid .span-2 {
+  grid-column: span 2;
+}
+
+/* Step chip "步驟 1 / 3" of the password reset flow. */
+.auth-step {
+  align-self: flex-start;
+  margin: 30px 0 0;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #eff6fc;
+  color: #0b3a5b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Demo account hint printed under the sign-in form. */
+.auth-demo {
+  margin-top: 18px;
+  color: #666;
+  font-size: 11px;
+}
+
+/* Demo account values are shown in a monospace chip. */
+.auth-demo code {
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: #f3f2f1;
+  color: #242424;
+  font-size: 12px;
+}
+
+/* Password rule checklist shown while typing a new password. */
+.pw-rules {
+  margin-top: 8px;
+  padding: 0;
+  color: #605e5c;
+  font-size: 12px;
+  list-style: none;
+}
+
+/* One password rule per line with a round bullet that turns green when met. */
+.pw-rules li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.7;
+}
+
+/* Empty rule bullet. */
+.pw-rules li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border: 1px solid #8a8886;
+  border-radius: 50%;
+}
+
+/* A satisfied rule turns green with a filled bullet. */
+.pw-rules li.ok {
+  color: #107c10;
+}
+
+/* Filled bullet of a satisfied rule. */
+.pw-rules li.ok::before {
+  border-color: #107c10;
+  background: #107c10;
+}
+
+/* =========================================================================
+   9. Alerts, badges, avatars, toast and footer
+   ========================================================================= */
+
+/* Base alert: 13px text, 3px radius and a coloured left border. */
+.alert {
+  padding: 11px 14px;
+  margin-bottom: 18px;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Error alert (validation problems). */
+.alert-error {
+  border-left-color: #a4262c;
+  background: #fde7e9;
+  color: #5c0b10;
+}
+
+/* Success alert (registration / password reset). */
+.alert-success {
+  border-left-color: #107c10;
+  background: #dff6dd;
+  color: #0b3d0b;
+}
+
+/* Warning alert (demo mode notices). */
+.alert-warning {
+  border-left-color: #8a6d00;
+  background: #fff4ce;
+  color: #4a3b00;
+}
+
+/* Informational alert (verification code hint). */
+.alert-info {
+  border-left-color: var(--ms-blue-dark);
+  background: #eff6fc;
+  color: #0b3a5b;
+}
+
+/* Small grey rounded badge (status labels). */
+.badge-soft {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #efefef;
+  color: #424242;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Initials avatar used by Blackboard and the course staff rail. */
+.avatar-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  background: #4a4a4a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+/* Blackboard demo toast, positioned bottom-right. */
+.bb-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1090;
+  max-width: 320px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: #1b1b1b;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-2);
+}
+
+/* Site footer with the copyright line and the links to every page. */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 22px clamp(18px, 8vw, 120px) 40px;
+  color: #605e5c;
+  font-size: 12px;
+}
+
+/* Footer navigation links sit in one wrapping row. */
+.site-footer nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* Footer links stay muted grey. */
+.site-footer a {
+  color: #605e5c;
+}
+
+/* Footer link hover turns Microsoft blue. */
+.site-footer a:hover {
+  color: var(--ms-blue-dark);
+}
+
+/* =========================================================================
+   10. Responsive behaviour
+   ========================================================================= */
+
+/* Tablet: tighten the portal padding and keep the hero above the apps. */
+@media (max-width: 991.98px) {
+  .site-head {
+    min-height: 88px;
+  }
+
+  .portal {
+    padding-top: 46px;
+  }
+
+  .portal-hero {
+    max-width: 520px;
+  }
+
+  .form-row,
+  .auth-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-form-grid .span-2 {
+    grid-column: span 1;
+  }
+}
+
+/* The campus photo is dropped below 900px, exactly like the reference login. */
+@media (max-width: 900px) {
+  .o365-search {
+    display: none;
+  }
+
+  .o365-bar {
+    padding: 0 10px;
+  }
+
+  .canvas-toolbar {
+    display: none;
+  }
+
+  .site-canvas {
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+/* Phone: one app column and a compact header. */
+@media (max-width: 700px) {
+  .site-head {
+    min-height: 74px;
+  }
+
+  .site-brand {
+    gap: 14px;
+  }
+
+  .site-brand img {
+    width: 66px;
+  }
+
+  .site-brand span {
+    font-size: 16px;
+  }
+
+  .portal {
+    padding: 30px 18px 14px;
+  }
+
+  .apps-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .portal-apps h2 {
+    font-size: 20px;
+  }
+
+  .portal-section {
+    padding: 24px 18px 4px;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .auth-panel,
+  .auth-panel--wide {
+    padding: 28px 20px 16px;
+  }
+
+  .auth-title {
+    margin-top: 26px;
+    font-size: 22px;
+  }
+}

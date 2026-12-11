@@ -1,0 +1,1760 @@
+/*
+ * Group      : Group 2
+ * Members    : HO CHUN HIN, KHAN MUHAMMAD MUSTAFA, NG KING YAN, YU WING HIM
+ * Student IDs: 25530248
+ * Date       : 11 December 2026
+ * Assignment : Final Project Part I - HKCT Single Sign-On Portal (static HTML)
+ * File       : css/blackboard.css
+ * Purpose    : Blackboard Learn pages: the dark navigation rail, the activity
+ *              timeline (item list), the course list with its "敺齒鈭?" due
+ *              rail, the course-content page and the assignment detail page.
+ * Framework  : Bootstrap 5.3 grid and utilities (loaded from the CDN) for the
+ *              page layout; the classes below reproduce the Blackboard look.
+ */
+
+/* =========================================================================
+   1. Blackboard shell (navigation rail + page header)
+   ========================================================================= */
+
+/* Page background of Blackboard is a light grey rather than white. */
+.bb-body {
+  background: var(--bb-body);
+  color: var(--bb-ink);
+  font-size: 14px;
+}
+
+/* Fixed 200px dark rail on the left, as on the reference screenshots. */
+.bb-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  overflow-y: auto;
+  background: var(--bb-sidebar);
+  color: #f2f2f2;
+}
+
+/* White Blackboard logo at the top of the rail. */
+.bb-brand {
+  display: block;
+  padding: 18px 18px 0;
+}
+
+/* Logo keeps its 151px width from the reference. */
+.bb-brand img {
+  width: 151px;
+}
+
+/* Signed-in student block under the logo. */
+.bb-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 44px 18px 34px;
+  color: #f2f2f2;
+  font-size: 13px;
+}
+
+/* Smaller avatar inside the dark rail. */
+.bb-user .avatar-circle {
+  width: 26px;
+  height: 26px;
+  flex-basis: 26px;
+  background: #6e6e6e;
+  font-size: 11px;
+}
+
+/* Vertical navigation list. */
+.bb-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+/* One navigation row: icon + label with a 3px active border. */
+.bb-nav a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 44px;
+  padding: 0 18px;
+  border-left: 3px solid transparent;
+  color: #eaeaea;
+  font-size: 14px;
+}
+
+/* Navigation icons inherit the text colour. */
+.bb-nav a svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+/* Hover state of a navigation row. */
+.bb-nav a:hover {
+  background: #333;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Active row: black background and the violet accent border. */
+.bb-nav a.active {
+  border-left-color: var(--bb-violet);
+  background: #000;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Bottom block holds the logout link and the legal links. */
+.bb-nav-bottom {
+  margin-top: auto;
+  padding: 12px 0 4px;
+}
+
+/* Legal links use 10px grey text and are underlined. */
+.bb-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 10px 18px 16px;
+  color: #a8a8a8;
+  font-size: 10px;
+}
+
+/* Legal anchors stay grey until hovered. */
+.bb-legal a {
+  color: #a8a8a8;
+  text-decoration: underline;
+}
+
+/* Main column sits to the right of the fixed rail. */
+.bb-main {
+  margin-left: 200px;
+  min-height: 100vh;
+}
+
+/* Page header with the menu button, title and settings icon. */
+.bb-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 92px;
+  padding: 0 30px;
+}
+
+/* Hamburger button, only visible when the rail becomes off-canvas. */
+.bb-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--bb-ink);
+}
+
+/* Page title ("瘣餃???", "隤脩?"). */
+.bb-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+/* Spacer pushes the settings button to the right. */
+.bb-topbar .spacer {
+  flex: 1 1 auto;
+}
+
+/* Round settings button. */
+.bb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #262626;
+}
+
+/* Settings hover. */
+.bb-icon-btn:hover {
+  background: #ececec;
+}
+
+/* Dim overlay behind the open rail on small screens. */
+.bb-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1035;
+  background: rgba(0, 0, 0, .45);
+}
+
+/* Body class toggled by js/blackboard.js when the rail is open. */
+.bb-body.nav-open .bb-overlay {
+  display: block;
+}
+
+/* =========================================================================
+   2. Activity timeline (activities.html - the item list)
+   ========================================================================= */
+
+/* Content wrapper with Blackboard's 30px page gutter. */
+.bb-content {
+  padding: 24px 30px 70px;
+}
+
+/* Filter block above the timeline. */
+.act-filter {
+  width: 200px;
+  margin-bottom: 26px;
+  padding-top: 8px;
+  border-top: 1px solid #d9d9d9;
+}
+
+/* "蝭拚" caption. */
+.act-filter label {
+  display: block;
+  margin-bottom: 4px;
+  color: #262626;
+  font-size: 11px;
+}
+
+/* Square Blackboard select control. */
+.bb-select {
+  width: 100%;
+  height: 40px;
+  padding: 0 30px 0 10px;
+  border: 1px solid #8f8f8f;
+  border-radius: 0;
+  background-color: #fff;
+  color: #262626;
+  font-size: 14px;
+}
+
+/* Timeline container with the thin red guide line. */
+.act-timeline {
+  position: relative;
+  max-width: 820px;
+  padding-top: 13px;
+}
+
+/* The red guide line runs through the centre of every document icon. */
+.act-timeline::before {
+  content: "";
+  position: absolute;
+  left: 201px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: #f0c9c9;
+}
+
+/* Red "??" heading with the small circle on the line. */
+.act-important {
+  position: relative;
+  margin: 10px 0 18px 208px;
+  color: var(--bb-red);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+/* Circle marker of the "??" heading. */
+.act-important::before {
+  content: "";
+  position: absolute;
+  left: -46px;
+  top: 12px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #d98c8c;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* One activity row: date | icon | text | remove button. */
+.act-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 163px 40px minmax(0, 1fr) 90px;
+  column-gap: 18px;
+  padding: 2px 0 26px;
+}
+
+/* Right-aligned grey date on the left of the timeline. */
+.act-date {
+  padding-top: 8px;
+  color: #666;
+  font-size: 13px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* White document icon sitting on the timeline. */
+.act-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 42px;
+  margin: 3px 0 0;
+  border: 1px solid #e2b3b3;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--bb-red);
+}
+
+/* Icon glyph size. */
+.act-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Text column of an activity row. */
+.act-info {
+  min-width: 0;
+}
+
+/* Course code + title link (bold, black). */
+.act-course {
+  display: block;
+  color: #262626;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* Course link hover. */
+.act-course:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* Overdue status line in Blackboard red. */
+.act-status {
+  margin-top: 1px;
+  color: var(--bb-red);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Upcoming items use the Blackboard link blue instead of red. */
+.act-status.is-open {
+  color: var(--bb-link);
+}
+
+/* Due date line under the status. */
+.act-due {
+  margin-top: 2px;
+  color: #666;
+  font-size: 13px;
+}
+
+/* Grey "蝘駁" button on the right of every row. */
+.act-remove {
+  align-self: start;
+  justify-self: end;
+  min-width: 60px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: #e8e8e8;
+  color: #262626;
+  font-size: 14px;
+}
+
+/* Remove button hover. */
+.act-remove:hover {
+  background: #dcdcdc;
+}
+
+/* Message shown when no activity matches the filter. */
+.act-empty,
+.courses-empty,
+.hw-empty {
+  padding: 40px 20px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  color: #666;
+  text-align: center;
+}
+
+/* =========================================================================
+   3. Course list (courses.html)
+   ========================================================================= */
+
+/* Page gutter for the course list and its due rail. */
+.courses-layout {
+  padding: 6px 30px 70px;
+}
+
+/* Toolbar above the course cards: view switch, search, selects, page size. */
+.courses-toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* List / grid switch. */
+.view-toggle {
+  display: flex;
+  border: 1px solid #cfcfcf;
+  background: #fff;
+}
+
+/* One 42 x 38 switch button. */
+.view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 38px;
+  border: 0;
+  background: none;
+  color: #262626;
+}
+
+/* Divider between the two switch buttons. */
+.view-toggle button + button {
+  border-left: 1px solid #e0e0e0;
+}
+
+/* Pressed state of a switch button. */
+.view-toggle button.is-active {
+  background: #ececec;
+}
+
+/* Switch icons. */
+.view-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Search field with the magnifier inside. */
+.course-search {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 432px;
+}
+
+/* Search input of the course list. */
+.course-search input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 38px;
+  border: 1px solid #8f8f8f;
+  border-radius: 2px;
+  background: #fff;
+  font-size: 14px;
+}
+
+/* Magnifier icon inside the search field. */
+.course-search .search-icon {
+  position: absolute;
+  left: 11px;
+  top: 10px;
+  width: 18px;
+  height: 18px;
+  color: #444;
+}
+
+/* Small labelled select (term / filter). */
+.bb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* Caption above a select. */
+.bb-field > label {
+  color: #262626;
+  font-size: 11px;
+}
+
+/* The select itself is 38px tall and 185px wide. */
+.bb-field select {
+  height: 38px;
+  min-width: 150px;
+  padding: 0 30px 0 10px;
+  border: 1px solid #8f8f8f;
+  border-radius: 2px;
+  background: #fff;
+  font-size: 14px;
+}
+
+/* "瘥???? control pushed to the right of the toolbar. */
+.per-page {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding-bottom: 9px;
+  color: #262626;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Page-size select. */
+.per-page select {
+  width: 58px;
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid #8f8f8f;
+  background: #fff;
+  font-size: 14px;
+}
+
+/* "20 ???? counter. */
+.course-count {
+  margin: 30px 0 6px;
+  color: #666;
+  font-size: 13px;
+}
+
+/* Term heading ("Y2026-2027 Term 1"). */
+.course-term {
+  margin: 26px 0 14px;
+  color: #262626;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Course card: image, code, title and teacher footer. */
+.course-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid #e3e3e3;
+  border-radius: 4px;
+  background: #fff;
+  color: #262626;
+}
+
+/* Card hover lifts the border and adds a soft shadow. */
+.course-card:hover {
+  border-color: #c4c4c4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+}
+
+/* Course banner image (128px tall, cropped to fill). */
+.course-banner {
+  display: block;
+  height: 128px;
+  background-color: #ececec;
+  background-position: center;
+  background-size: cover;
+}
+
+/* Text area under the banner. */
+.course-body {
+  padding: 12px 14px;
+}
+
+/* Small grey course code. */
+.course-code {
+  color: #666;
+  font-size: 11px;
+  letter-spacing: .1px;
+}
+
+/* Bold 14px course title. */
+.course-name {
+  display: block;
+  margin-top: 3px;
+  color: #262626;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* "? / ?芷??? status line. */
+.course-open {
+  margin-top: 10px;
+  color: #666;
+  font-size: 12px;
+}
+
+/* Footer row of the card: teacher link + favourite star. */
+.course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding: 8px 14px;
+  border-top: 1px solid #e9e9e9;
+  font-size: 12px;
+}
+
+/* Blue teacher link. */
+.course-teachers {
+  color: var(--bb-link);
+}
+
+/* Star (favourite) toggle. */
+.star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: none;
+  color: #666;
+}
+
+/* Star hover. */
+.star-btn:hover {
+  color: #262626;
+}
+
+/* Starred state: filled amber star. */
+.star-btn.is-on {
+  color: #f2b705;
+}
+
+/* Filled star glyph when starred. */
+.star-btn.is-on svg {
+  fill: currentColor;
+}
+
+/* Star icon size. */
+.star-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* "敺齒鈭?" rail on the right of the course list. */
+.due-rail {
+  padding: 20px 0 30px 20px;
+  border-left: 1px solid #e3e3e3;
+  font-size: 13px;
+}
+
+/* Rail title. */
+.due-rail h2 {
+  margin-bottom: 8px;
+  color: #262626;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Collapsible due group (overdue / today / soon). */
+.due-group + .due-group {
+  margin-top: 10px;
+}
+
+/* Group header with a rotating chevron. */
+.due-group > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 8px;
+  color: #262626;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Hide the default disclosure marker. */
+.due-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron drawn with two borders. */
+.due-group > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid #444;
+  border-bottom: 1.5px solid #444;
+  transform: rotate(45deg);
+  transition: transform .15s ease;
+}
+
+/* Chevron flips when the group is open. */
+.due-group[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+/* One due item: date badge + title + course + date text. */
+.due-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ececec;
+  color: inherit;
+}
+
+/* Due item hover underlines the title only. */
+.due-item:hover {
+  background: #fbfbfb;
+  text-decoration: none;
+}
+
+/* Due item title hover. */
+.due-item:hover .due-title {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* Small calendar-style date badge (month over day). */
+.due-badge {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 42px;
+  padding-top: 3px;
+  border: 1px solid #d7d7d7;
+  border-radius: 4px;
+  background: #fff;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* Month label of the date badge. */
+.due-badge span {
+  display: block;
+  color: #262626;
+  font-size: 10px;
+}
+
+/* Day number of the date badge. */
+.due-badge strong {
+  display: block;
+  color: #262626;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Text column of a due item. */
+.due-text {
+  display: block;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+/* Truncated item title. */
+.due-title {
+  display: block;
+  overflow: hidden;
+  color: #262626;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Muted course line under the title. */
+.due-course {
+  display: block;
+  overflow: hidden;
+  color: #666;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Red due date text. */
+.due-date {
+  display: block;
+  margin-top: 3px;
+  color: var(--bb-red);
+  font-size: 11px;
+}
+
+/* "瘝????" placeholder box. */
+.due-none {
+  padding: 18px 14px;
+  margin-bottom: 2px;
+  border: 1px solid #ededed;
+  background: #fbfbfb;
+  color: #666;
+  text-align: center;
+}
+
+/* "憿舐內?游?" link at the bottom of the rail. */
+.due-more {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--bb-link);
+  font-size: 13px;
+}
+
+/* =========================================================================
+   4. Course content page (content.html)
+   ========================================================================= */
+
+/* Blackboard course top bar 50px tall with the breadcrumb. */
+.course-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 50px;
+  padding: 0 16px;
+  background: #262626;
+  color: #fff;
+  font-size: 13px;
+}
+
+/* White links inside the dark bar. */
+.course-topbar a {
+  color: #fff;
+}
+
+/* Home icon button. */
+.course-topbar .home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  color: #fff;
+}
+
+/* Home button hover. */
+.course-topbar .home-btn:hover {
+  background: #3d3d3d;
+}
+
+/* "隤脩?" switcher with a small chevron. */
+.course-topbar .course-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Switcher hover. */
+.course-topbar .course-switch:hover {
+  background: #3d3d3d;
+  text-decoration: none;
+}
+
+/* Breadcrumb text truncates instead of wrapping. */
+.course-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Muted breadcrumb link. */
+.course-breadcrumb .crumb {
+  overflow: hidden;
+  color: #dedede;
+  text-overflow: ellipsis;
+}
+
+/* Breadcrumb hover turns white. */
+.course-breadcrumb .crumb:hover {
+  color: #fff;
+}
+
+/* Spacer between the breadcrumb and the right-hand actions. */
+.course-topbar .spacer {
+  flex: 1 1 auto;
+}
+
+/* "?”" pill button. */
+.course-topbar .chart-btn {
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: #4a4a4a;
+  color: #fff;
+  font-size: 12px;
+}
+
+/* Chart button hover. */
+.course-topbar .chart-btn:hover {
+  background: #5c5c5c;
+  text-decoration: none;
+}
+
+/* Logout link in the top bar. */
+.course-topbar .topbar-logout {
+  padding: 4px 8px;
+  color: #e8e8e8;
+  font-size: 13px;
+}
+
+/* Logout hover. */
+.course-topbar .topbar-logout:hover {
+  background: #3d3d3d;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Smaller avatar in the 50px top bar. */
+.course-topbar .avatar-circle {
+  width: 28px;
+  height: 28px;
+  flex-basis: 28px;
+  background: #6e6e6e;
+  font-size: 11px;
+}
+
+/* Secondary tab bar of the course (scrolls horizontally on mobile). */
+.course-tabs {
+  display: flex;
+  align-items: stretch;
+  height: 50px;
+  padding: 0 16px;
+  border-top: 1px solid #3a3a3a;
+  background: #262626;
+  overflow-x: auto;
+}
+
+/* One tab: label with a 3px underline when active. */
+.course-tabs a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-bottom: 3px solid transparent;
+  color: #e2e2e2;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Tab hover. */
+.course-tabs a:hover {
+  background: #333;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Active tab. */
+.course-tabs a.active {
+  border-bottom-color: #fff;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Violet count badge on a tab ("?? 1"). */
+.tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #8b5cf6;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* 196px hero banner with the course title overlaid bottom-left. */
+.course-hero {
+  position: relative;
+  height: 196px;
+  margin: 0 12px;
+  background-color: #c9a3b8;
+  background-position: center;
+  background-size: 100% 100%;
+  overflow: hidden;
+}
+
+/* Dark gradient at the bottom of the hero keeps the title readable. */
+.course-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .55) 100%);
+}
+
+/* White course title on the banner. */
+.course-hero h1 {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  z-index: 2;
+  margin: 0;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+}
+
+/* Content page gutter. */
+.course-wrap {
+  padding: 24px 30px 70px;
+}
+
+/* "隤脩??批捆" heading row with the search button. */
+.content-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+/* Heading text of the content list. */
+.content-head h2 {
+  color: #262626;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Round icon button (content search). */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #262626;
+}
+
+/* Icon button hover. */
+.icon-button:hover {
+  background: #ededed;
+}
+
+/* Vertical list of content cards. */
+.content-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* One content card (folder or assignment). */
+.content-card {
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  background: #fff;
+}
+
+/* Row inside a card: icon, text and optional chevron. */
+.content-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: none;
+  color: #262626;
+  text-align: left;
+}
+
+/* Row hover. */
+.content-row:hover {
+  background: #fafafa;
+  text-decoration: none;
+}
+
+/* 22px content icon. */
+.content-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  color: #262626;
+}
+
+/* Text column of a content row. */
+.content-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* Bold content title. */
+.content-title {
+  display: block;
+  color: #262626;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Grey subtitle / due date under the title. */
+.content-subtitle,
+.content-due {
+  display: block;
+  margin-top: 2px;
+  color: #666;
+  font-size: 12px;
+}
+
+/* Blue group link under an assignment title. */
+.content-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 7px;
+  color: var(--bb-link);
+  font-size: 12px;
+}
+
+/* Group icon size. */
+.content-group svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Chevron of an expandable folder row. */
+.content-chevron {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  color: #555;
+  transition: transform .15s ease;
+}
+
+/* Chevron flips when the folder is open. */
+.content-card.open .content-chevron {
+  transform: rotate(180deg);
+}
+
+/* Folder children are hidden until the folder is opened. */
+.folder-children {
+  display: none;
+  padding: 0 16px 12px;
+  margin: 0;
+  list-style: none;
+}
+
+/* Visible children of an open folder. */
+.content-card.open .folder-children {
+  display: block;
+}
+
+/* One child row separated by a dashed divider. */
+.folder-children li {
+  padding: 7px 0;
+  border-top: 1px dashed #ececec;
+  color: #424242;
+  font-size: 13px;
+}
+
+/* The first child has no top divider. */
+.folder-children li:first-child {
+  border-top: 0;
+}
+
+/* Right-hand rail of the content page (staff + actions). */
+.course-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* White card inside the rail. */
+.rail-card {
+  padding: 16px;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  background: #fff;
+}
+
+/* Rail card title. */
+.rail-card h2 {
+  margin-bottom: 10px;
+  color: #262626;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Instructor row: avatar, name + role, mail button. */
+.instructor-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+}
+
+/* Avatar size in the instructor list. */
+.instructor-row .avatar-circle {
+  width: 38px;
+  height: 38px;
+  flex-basis: 38px;
+  background: #6b6b6b;
+  font-size: 12px;
+}
+
+/* Instructor name. */
+.instructor-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Small "雓葦" role chip. */
+.instructor-role {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: #efefef;
+  color: #555;
+  font-size: 10px;
+}
+
+/* Mail icon button on the right of an instructor row. */
+.mail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  border-radius: 3px;
+  color: #444;
+}
+
+/* Mail button hover. */
+.mail-btn:hover {
+  background: #f0f0f0;
+}
+
+/* "憿舐內?游?鞈?" link under the instructor list. */
+.rail-more {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--bb-link);
+  font-size: 12px;
+}
+
+/* Stacked links of the "閰喟敦鞈???雿? card. */
+.rail-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* One rail link with an icon and two lines of text. */
+.rail-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  color: #262626;
+}
+
+/* Rail link hover. */
+.rail-link:hover {
+  color: #000;
+  text-decoration: none;
+}
+
+/* Rail link icon. */
+.rail-link svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: #262626;
+}
+
+/* Bold first line of a rail link. */
+.rail-link strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Blue second line of a rail link. */
+.rail-link small {
+  display: block;
+  margin-top: 2px;
+  color: var(--bb-link);
+  font-size: 11px;
+}
+
+/* Chevron on the right of a rail link. */
+.rail-link .chevron {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  color: #555;
+}
+
+/* Floating violet help button, bottom-right, on the course pages. */
+.help-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 1020;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #5c2d91;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: var(--shadow-1);
+}
+
+/* Help button hover. */
+.help-fab:hover {
+  background: #4a2375;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* =========================================================================
+   5. Assignment detail page (homework.html - the item detail)
+   ========================================================================= */
+
+/* Detail page gutter. */
+.hw-page {
+  padding: 34px 30px 80px;
+}
+
+/* Two-column layout: details on the left, grade card on the right. */
+.hw-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 34px;
+}
+
+/* Left column of the detail page. */
+.hw-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Serif 32px assignment title, as in the Blackboard assessment view. */
+.hw-title {
+  margin-bottom: 64px;
+  color: #262626;
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* Section heading inside the detail page. */
+.hw-section-title {
+  margin: 40px 0 10px;
+  color: #262626;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* The first section heading has no extra top margin. */
+.hw-main > .hw-section-title:first-child {
+  margin-top: 0;
+}
+
+/* Grey box that shows the assessment due date. */
+.hw-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 16px;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  background: #fafafa;
+  color: #262626;
+  font-size: 14px;
+}
+
+/* Icon inside the due-date box. */
+.hw-box svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+/* Meta line ("撠?雿平", group name). */
+.hw-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #262626;
+  font-size: 14px;
+}
+
+/* Meta icon size. */
+.hw-meta svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Links inside a meta line use the Blackboard blue. */
+.hw-meta a {
+  color: var(--bb-link);
+}
+
+/* "撠??嚗? 鈭綽?" heading. */
+.members-title {
+  margin: 40px 0 6px;
+  color: #262626;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* One group member row with a generic avatar. */
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  color: #262626;
+  font-size: 14px;
+}
+
+/* Avatar of a group member. */
+.member-row .avatar-circle {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+  background: #5f5f5f;
+}
+
+/* Grade / attempt card on the right of the detail page. */
+.hw-rail {
+  flex: 0 0 264px;
+  width: 264px;
+  margin-top: 8px;
+}
+
+/* White grade card. */
+.grade-card {
+  padding: 16px;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  background: #fff;
+}
+
+/* Grade card title. */
+.grade-card h2 {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Label / value row of the grade card. */
+.grade-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  color: #262626;
+  font-size: 13px;
+}
+
+/* Label side of a grade row. */
+.grade-row .label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Icon of a grade row. */
+.grade-row svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin-top: 1px;
+}
+
+/* Bold value of a grade row. */
+.grade-row .value {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Small grey note ("?阮?脣?????). */
+.grade-note {
+  margin-top: -4px;
+  color: #666;
+  font-size: 11px;
+}
+
+/* "蝜潛??岫" button fills the grade card. */
+.grade-card .btn {
+  width: 100%;
+  height: 42px;
+  margin-top: 14px;
+}
+
+/* =========================================================================
+   6. Responsive behaviour
+   ========================================================================= */
+
+/* Below 1200px the due rail moves under the course list. */
+@media (max-width: 1199.98px) {
+  .due-rail {
+    border-left: 0;
+    border-top: 1px solid #e3e3e3;
+    padding: 20px 0 0;
+    margin-top: 10px;
+  }
+
+  /* Due items become a two-column grid on tablets. */
+  .due-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+}
+
+/* Below 1100px the rail becomes off-canvas and the main column is full width. */
+@media (max-width: 1100px) {
+  .bb-sidebar {
+    transform: translateX(-100%);
+    transition: transform .2s ease;
+  }
+
+  /* js/blackboard.js adds .nav-open to slide the rail in. */
+  .bb-body.nav-open .bb-sidebar {
+    transform: translateX(0);
+  }
+
+  .bb-main {
+    margin-left: 0;
+  }
+
+  .bb-menu-btn {
+    display: inline-flex;
+  }
+
+  .bb-topbar {
+    padding: 0 18px;
+  }
+
+  .bb-title {
+    font-size: 24px;
+  }
+
+  .bb-content {
+    padding: 0 18px 60px;
+  }
+
+  .courses-layout {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .course-wrap {
+    padding: 20px 18px 60px;
+  }
+
+  .hw-page {
+    padding: 20px 18px 60px;
+  }
+
+  .hw-wrap {
+    flex-wrap: wrap;
+  }
+
+  .hw-main {
+    flex-basis: 100%;
+  }
+
+  .hw-rail {
+    flex: 1 1 100%;
+    width: auto;
+  }
+
+  .course-hero {
+    margin: 0;
+    height: 170px;
+  }
+
+  .course-hero h1 {
+    font-size: 22px;
+  }
+}
+
+/* Below 820px the timeline loses its date column and the toolbar stacks. */
+@media (max-width: 820px) {
+  .courses-toolbar {
+    align-items: stretch;
+  }
+
+  .course-search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .bb-field {
+    flex: 1 1 150px;
+  }
+
+  .bb-field select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .per-page {
+    margin-left: 0;
+  }
+
+  .act-timeline::before {
+    left: 18px;
+  }
+
+  .act-important {
+    margin-left: 58px;
+    font-size: 20px;
+  }
+
+  .act-important::before {
+    left: -46px;
+  }
+
+  .act-item {
+    grid-template-columns: 40px minmax(0, 1fr) 70px;
+    column-gap: 12px;
+  }
+
+  .act-date {
+    display: none;
+  }
+
+  .act-remove {
+    min-width: 56px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  .due-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Below 760px the course top bar hides the optional parts. */
+@media (max-width: 760px) {
+  .course-topbar {
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .course-topbar .chart-btn {
+    display: none;
+  }
+
+  .course-breadcrumb .crumb-optional,
+  .course-breadcrumb .crumb-sep {
+    display: none;
+  }
+
+  .course-tabs {
+    height: 46px;
+    padding: 0 6px;
+  }
+
+  .course-tabs a {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .course-hero {
+    height: 150px;
+  }
+
+  .course-hero h1 {
+    left: 12px;
+    bottom: 10px;
+    font-size: 18px;
+  }
+
+  .course-wrap {
+    padding: 16px 14px 50px;
+  }
+
+  .hw-page {
+    padding: 16px 14px 50px;
+  }
+
+  .hw-title {
+    font-size: 24px;
+    margin-bottom: 34px;
+  }
+
+  .hw-box {
+    font-size: 13px;
+  }
+
+  .help-fab {
+    right: 12px;
+    bottom: 12px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Below 620px the page title shrinks and the cards stack in one column. */
+@media (max-width: 620px) {
+  .bb-title {
+    font-size: 21px;
+  }
+
+  .bb-topbar {
+    min-height: 56px;
+  }
+
+  .course-banner {
+    height: 150px;
+  }
+
+  .act-filter {
+    width: 100%;
+  }
+
+  .bb-content {
+    padding: 0 14px 50px;
+  }
+
+  .courses-layout {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .act-item {
+    grid-template-columns: 32px minmax(0, 1fr) 64px;
+  }
+
+  .act-icon {
+    width: 28px;
+    height: 30px;
+  }
+
+  .act-status {
+    font-size: 13px;
+  }
+
+  .course-topbar .course-switch {
+    display: none;
+  }
+
+  .course-breadcrumb {
+    font-size: 12px;
+  }
+}
+

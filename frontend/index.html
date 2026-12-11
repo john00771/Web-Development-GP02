@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<!--
+  Group      : Group 2
+  Members    : HO CHUN HIN, KHAN MUHAMMAD MUSTAFA, NG KING YAN, YU WING HIM
+  Student IDs: 25530248
+  Date       : 11 December 2026
+  Assignment : Final Project Part I - HKCT Single Sign-On Portal (static HTML)
+  File       : index.html
+  Purpose    : Home page. Reproduces the CT Single Sign-On Portal of the
+               reference website: the Microsoft 365 top bar, the HKCT page
+               header, the hero illustration, the "My Apps" grid, and the FAQ
+               and Contact sections that are integrated below the portal.
+  Framework  : Bootstrap 5.3 (official CDN) + css/style.css theme layer.
+-->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HKCT 港專 CT Single Sign-On Portal - 一站式登入平台，集中開啟 Blackboard、圖書館及行政服務。">
+  <title>我的應用程式 - CT Single Sign-On Portal</title>
+
+  <!-- Bootstrap 5.3 CSS (official CDN) provides the grid and base components -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Project theme: brand colours, typography and page layout -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="sso-body">
+
+  <!-- =====================================================================
+       Microsoft 365 style top bar: waffle launcher, site search, account menu
+       ===================================================================== -->
+  <header class="o365-bar">
+    <!-- Waffle button opens the Bootstrap offcanvas page launcher -->
+    <button class="waffle-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#appLauncher"
+            aria-controls="appLauncher" aria-label="應用程式清單" title="應用程式清單">
+      <span class="waffle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+
+    <!-- Site search filters the My Apps grid below -->
+    <form class="o365-search" role="search" onsubmit="return false;">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input type="search" id="appSearch" placeholder="Search this site" aria-label="Search this site">
+    </form>
+
+    <!-- Settings, help and the signed-in student's account menu -->
+    <div class="o365-right">
+      <button class="o365-icon-btn" type="button" aria-label="設定" title="設定">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+        </svg>
+      </button>
+      <a class="o365-icon-btn" href="faq.html" aria-label="說明" title="說明">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+      </a>
+
+      <!-- Account menu built with the Bootstrap dropdown component -->
+      <div class="o365-account dropdown">
+        <a class="o365-avatar" href="#" role="button" data-bs-toggle="dropdown"
+           aria-expanded="false" aria-label="帳戶選單" title="YU WING HIM">YH</a>
+        <div class="dropdown-menu dropdown-menu-end account-menu">
+          <div class="account-name">
+            YU WING HIM
+            <span>yuwinghim@student.hkct.edu.hk</span>
+          </div>
+          <a class="dropdown-item" href="index.html">我的應用程式</a>
+          <a class="dropdown-item" href="faq.html">常見問題</a>
+          <a class="dropdown-item" href="contact.html">聯絡我們</a>
+          <a class="dropdown-item account-logout" href="login.html">登出</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- ===================== end Microsoft 365 top bar ===================== -->
+
+  <!-- Page launcher: every page of the site is reachable from the waffle menu -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="appLauncher" aria-labelledby="appLauncherLabel">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="appLauncherLabel">所有頁面</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="關閉"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled d-grid gap-2 mb-0">
+        <li><a class="d-block py-2" href="index.html">我的應用程式（首頁）</a></li>
+        <li><a class="d-block py-2" href="login.html">登入</a></li>
+        <li><a class="d-block py-2" href="register.html">建立帳戶</a></li>
+        <li><a class="d-block py-2" href="forgot.html">忘記密碼</a></li>
+        <li><a class="d-block py-2" href="activities.html">Blackboard 活動（項目列表）</a></li>
+        <li><a class="d-block py-2" href="courses.html">Blackboard 課程</a></li>
+        <li><a class="d-block py-2" href="content.html">課程內容</a></li>
+        <li><a class="d-block py-2" href="homework.html">功課詳情（項目詳情）</a></li>
+        <li><a class="d-block py-2" href="faq.html">常見問題 FAQ</a></li>
+        <li><a class="d-block py-2" href="contact.html">聯絡我們</a></li>
+      </ul>
+    </div>
+  </div>
+  <!-- ===================== end page launcher ===================== -->
+
+  <!-- =====================================================================
+       HKCT product header: cream gradient band with logo and product name
+       ===================================================================== -->
+  <div class="site-head">
+    <a class="site-brand" href="index.html">
+      <img src="img/hkct-logo.png" alt="HKCT 港專" width="82" height="82">
+      <span>CT Single Sign-On Portal</span>
+    </a>
+  </div>
+  <!-- ===================== end product header ===================== -->
+
+  <!-- =====================================================================
+       White canvas: hero illustration, My Apps grid, FAQ and Contact
+       ===================================================================== -->
+  <main class="site-canvas">
+    <!-- Share / more toolbar that appears in the top-right of the canvas -->
+    <div class="canvas-toolbar">
+      <button type="button" aria-label="共用">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle>
+          <path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3"></path>
+        </svg>
+        Share
+      </button>
+      <button type="button" aria-label="更多選項">&hellip;</button>
+    </div>
+
+    <!-- Hero + My Apps: Bootstrap row keeps the two columns responsive -->
+    <div class="portal container-fluid">
+      <div class="row g-4 g-xl-5 align-items-start">
+
+        <!-- Left column: HKCT SSO illustration from the reference screenshot -->
+        <div class="col-lg-5 portal-hero">
+          <img src="img/sso-banner.png" alt="HKCT 港專 CT Single Sign-On Portal 插圖" width="583" height="578">
+        </div>
+
+        <!-- Right column: the My Apps grid (icons + names, two columns) -->
+        <div class="col-lg-7 portal-apps" id="apps">
+          <h2>My Apps</h2>
+
+          <!-- Application tiles are static markup so the page works without PHP -->
+          <ul class="apps-grid" id="appsGrid">
+            <li><a class="app-tile" href="activities.html" data-app="Blackboard">
+              <img src="img/sso_Blackboard.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Blackboard</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Wise News">
+              <img src="img/sso_WiseNews.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Wise News</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="ProQuest">
+              <img src="img/sso_ProQuest.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">ProQuest</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Airiti Library">
+              <img src="img/sso_AiritiLibrary.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Airiti Library</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Cengage e-Text Books">
+              <img src="img/sso_cengage.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Cengage e-Text Books</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="HK Journal of Social Work">
+              <img src="img/sso_hkjsw.jpg" alt="" width="40" height="40" loading="lazy"><span class="app-name">HK Journal of Social Work</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Research on Social Work Practice">
+              <img src="img/sso_rswp.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Research on Social Work Practice</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Attendance">
+              <img src="img/sso_Attendance.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Attendance</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Student Particular">
+              <img src="img/sso_UpdateStudentParticular.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Student Particular</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="e-Student Feedback Questionnaire">
+              <img src="img/sso_ESFQ.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">e-Student Feedback Questionnaire</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="CT Activity Records">
+              <img src="img/sso_CTActivityRecord.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">CT Activity Records</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Google Gemini">
+              <img src="img/sso_Gemini.svg" alt="" width="40" height="40" loading="lazy"><span class="app-name">Google Gemini</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Online Tuition Fee">
+              <img src="img/sso_OTFA.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Online Tuition Fee</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Airiti Books">
+              <img src="img/sso_AiritiBooks.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Airiti Books</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="EBSCO HOST">
+              <img src="img/sso_EBSCOHOST.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">EBSCO HOST</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Gale eBooks">
+              <img src="img/sso_gvrl--1-.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Gale eBooks</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="China Journal of Social Work">
+              <img src="img/sso_chinajsw.jpg" alt="" width="40" height="40" loading="lazy"><span class="app-name">China Journal of Social Work</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Journal of Social Work">
+              <img src="img/sso_JournalofSocialWork.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Journal of Social Work</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="HKCT Academic Pavilion">
+              <img src="img/sso_HKCTAcademicPavilion.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">HKCT Academic Pavilion</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Result Checking">
+              <img src="img/sso_OARA.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Result Checking</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Activity Records">
+              <img src="img/sso_extracurricular.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Activity Records</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="Turnitin">
+              <img src="img/sso_Turnitin.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">Turnitin</span></a></li>
+            <li><a class="app-tile js-external" href="#" data-app="CT Talky">
+              <img src="img/sso_ChatGPT.png" alt="" width="40" height="40" loading="lazy"><span class="app-name">CT Talky</span></a></li>
+          </ul>
+
+          <!-- Message shown by js/main.js when the search matches no app -->
+          <p class="apps-empty" id="appsEmpty" hidden>沒有符合搜尋條件的應用程式。</p>
+        </div>
+      </div>
+    </div>
+    <!-- ===================== end hero + My Apps ===================== -->
+
+    <!-- FAQ section integrated in the portal (also available as faq.html) -->
+    <section class="portal-section is-embedded" id="faq" aria-labelledby="faqHeading">
+      <div class="section-heading">
+        <div>
+          <h2 id="faqHeading">常見問題 FAQ</h2>
+          <p>登入、帳戶及 Blackboard 使用問題。</p>
+        </div>
+        <a class="see-all" href="faq.html">查看常見問題頁面 →</a>
+      </div>
+
+      <!-- Bootstrap accordion keeps the answers collapsed until they are needed -->
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHead1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody1"
+                    aria-expanded="true" aria-controls="faqBody1">
+              忘記密碼怎麼辦？<span class="faq-category">登入</span>
+            </button>
+          </h3>
+          <div id="faqBody1" class="accordion-collapse collapse show" aria-labelledby="faqHead1" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">在登入頁按「無法存取您的帳戶嗎？」，輸入學校 Gmail 地址，系統會寄出六位數驗證碼。輸入驗證碼後即可設定新密碼。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHead2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody2"
+                    aria-expanded="false" aria-controls="faqBody2">
+              為什麼登入時顯示「帳號或密碼錯誤」？<span class="faq-category">登入</span>
+            </button>
+          </h3>
+          <div id="faqBody2" class="accordion-collapse collapse" aria-labelledby="faqHead2" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">請確認電郵地址是否已註冊，並檢查密碼大小寫。密碼須包含大寫字母、小寫字母及數字，最少八個字元。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHead3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody3"
+                    aria-expanded="false" aria-controls="faqBody3">
+              如何建立新帳戶？<span class="faq-category">帳戶</span>
+            </button>
+          </h3>
+          <div id="faqBody3" class="accordion-collapse collapse" aria-labelledby="faqHead3" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">在登入頁按「立即建立帳戶」，填寫姓名、學號、學校 Gmail 及密碼。同一個電郵只可註冊一次。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHead4">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody4"
+                    aria-expanded="false" aria-controls="faqBody4">
+              在哪裡查看功課截止日期？<span class="faq-category">Blackboard</span>
+            </button>
+          </h3>
+          <div id="faqBody4" class="accordion-collapse collapse" aria-labelledby="faqHead4" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">登入 SSO 後開啟 Blackboard，左側選擇「活動」即可看到活動排程及逾期項目；「課程」頁右側的「待辦事宜」亦會列出即將到期的功課。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHead5">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody5"
+                    aria-expanded="false" aria-controls="faqBody5">
+              Blackboard 的課程內容和功課頁面有甚麼分別？<span class="faq-category">Blackboard</span>
+            </button>
+          </h3>
+          <div id="faqBody5" class="accordion-collapse collapse" aria-labelledby="faqHead5" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">「課程內容」列出教材、資料夾及功課連結；點擊功課名稱會開啟詳情頁，顯示截止日期、小組成員、分數及剩餘嘗試次數。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHead6">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqBody6"
+                    aria-expanded="false" aria-controls="faqBody6">
+              SSO 頁面無法載入或顯示空白，可以怎樣做？<span class="faq-category">技術支援</span>
+            </button>
+          </h3>
+          <div id="faqBody6" class="accordion-collapse collapse" aria-labelledby="faqHead6" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">請先重新整理頁面，並確認已使用支援的瀏覽器（Edge、Chrome 或 Safari 最新版本）。如問題持續，請透過「聯絡我們」表格通知資訊科技服務中心。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===================== end FAQ section ===================== -->
+
+    <!-- Contact section integrated in the portal (also available as contact.html) -->
+    <section class="portal-section is-embedded" id="contact" aria-labelledby="contactHeading">
+      <div class="section-heading">
+        <div>
+          <h2 id="contactHeading">聯絡我們 Contact</h2>
+          <p>查詢帳戶、登入或 Blackboard 使用問題，歡迎留言。</p>
+        </div>
+        <a class="see-all" href="contact.html">開啟聯絡頁面 →</a>
+      </div>
+
+      <div class="contact-panel">
+        <div class="row g-4">
+          <!-- Contact form: validated by js/main.js, nothing is submitted -->
+          <div class="col-lg-8">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="c-name">姓名 Name</label>
+                  <input class="form-control" type="text" id="c-name" name="name" maxlength="60" autocomplete="name" required>
+                </div>
+                <div class="form-field">
+                  <label for="c-email">電郵 Email</label>
+                  <input class="form-control" type="email" id="c-email" name="email" autocomplete="email" required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="c-subject">主題 Subject</label>
+                <input class="form-control" type="text" id="c-subject" name="subject" maxlength="120">
+              </div>
+
+              <div class="form-field">
+                <label for="c-message">訊息 Message</label>
+                <textarea class="form-control" id="c-message" name="message" rows="5" maxlength="2000" required></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit">送出 Send</button>
+            </form>
+          </div>
+
+          <!-- Help details of the IT Services Centre -->
+          <div class="col-lg-4">
+            <aside class="contact-info">
+              <h3>資訊科技服務中心</h3>
+              <p>電郵：<a href="mailto:ithelp@hkct.edu.hk">ithelp@hkct.edu.hk</a></p>
+              <p>電話：(852) 2926 1222</p>
+              <p>服務時間：星期一至五 09:00–18:00</p>
+              <p>地址：香港新界沙田馬鞍山鞍誠街 2 號</p>
+              <p class="mt-3"><a href="faq.html">先查看常見問題 →</a></p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===================== end contact section ===================== -->
+  </main>
+  <!-- ===================== end white canvas ===================== -->
+
+  <!-- =====================================================================
+       Site footer: copyright and links that keep every page reachable
+       ===================================================================== -->
+  <footer class="site-footer">
+    <span>&copy; <span data-current-year>2026</span> HKCT 港專. All rights reserved.</span>
+    <nav aria-label="頁尾連結">
+      <a href="index.html">我的應用程式</a>
+      <a href="login.html">登入</a>
+      <a href="register.html">建立帳戶</a>
+      <a href="forgot.html">忘記密碼</a>
+      <a href="activities.html">Blackboard 活動</a>
+      <a href="courses.html">課程</a>
+      <a href="homework.html">功課詳情</a>
+      <a href="faq.html">常見問題</a>
+      <a href="contact.html">聯絡我們</a>
+    </nav>
+  </footer>
+  <!-- ===================== end site footer ===================== -->
+
+  <!-- Bootstrap bundle (Popper included) powers the dropdown, offcanvas and toast -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Shared behaviour of the SSO pages -->
+  <script src="js/main.js"></script>
+</body>
+</html>
